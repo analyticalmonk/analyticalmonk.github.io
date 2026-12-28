@@ -8,10 +8,11 @@ hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/03/13/python-in-the-open/
 description: >
   For the last two years or so, I have been involved with Python in an on-off relationship of sorts.
-image:        /assets/img/tech-and-mortals/python-logo.png
 ---
 
 *Originally published on [Tech and Mortals](https://techandmortals.wordpress.com/2016/03/13/python-in-the-open/).*
+
+![Python logo](/assets/img/tech-and-mortals/python-logo.png)
 
 For the last two years or so, I have been involved with [Python](https://www.python.org/) in an on-off relationship of sorts. I possessed syntactical familiarity, had completed a [MOOC](https://www.udacity.com/course/intro-to-computer-science--cs101) and couple of web projects using [Django](https://www.djangoproject.com/). I had also read up on some of its novel features (list comprehensions et al.) and played around a bit. I knew that Python is great and that a lot of very smart people loved the language. I knew about how it keeps readability at its core and is great for teams. And the list could go on and on.
 

@@ -8,10 +8,11 @@ hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/04/07/digging-into-gsoc-data-scraping-101/
 description: >
   Over the last few months, I have played around with data quite a bit.
-image:        /assets/img/tech-and-mortals/web-scraping-process.png
 ---
 
 *Originally published on [Tech and Mortals](https://techandmortals.wordpress.com/2016/04/07/digging-into-gsoc-data-scraping-101/).*
+
+![Diagram of web pages passing through gears and coming out as a database and as Excel, XML and TXT files](/assets/img/tech-and-mortals/web-scraping-process.png)
 
 *tl;dr Code for scraping GSoC data from Google Developers website for the years 2005-08 and storing it as csv files can be found here: [GSoC data digging on Github](https://github.com/analyticalmonk/gsoc_data_digging/blob/master/scrape_gsoc.py)*  
 Two csv files will be created: org_numbers.csv (containing information about the number of projects per org) and project_details.csv (containing project, mentor and student details)
