@@ -47,7 +47,7 @@ The art of problem solving cuts across domains.
 - Understand problems before thinking of a solution.
   - Break problems down into sub-problems as much as possible.
 - Learn to reason using [first principles](https://en.wikipedia.org/wiki/First_principle). Strike a balance between concepts and context.
-  - Charlie Munger and Elon Musk are two of the most famous exponents of first-principle reasoning. [Farnam street](https://www.fs.blog/) has an [excellent blog](http://Strike%20a%20balance%20between%20concepts%20and%20context.) about the same.
+  - Charlie Munger and Elon Musk are two of the most famous exponents of first-principle reasoning. [Farnam street](https://www.fs.blog/) has an [excellent blog](https://fs.blog/first-principles/) about the same.
 
 ## Software engineering
 
