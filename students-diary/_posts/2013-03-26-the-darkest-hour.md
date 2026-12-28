@@ -8,7 +8,7 @@ comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2013/03/26/the-darkest-hour/
 description: >
-  Quite ironical it is to think that the above words were said by the “father of the nation” of a country which is being condemned worldwide right now for the way it treats its women, even more that this very country, since ancient times, has worshiped women as a divine being.
+  The recent incidents in our nation’s capital involving the rape of a 23 year old, her subsequent traumatizing death and everything in between brought to popular attention the rather disturbing mindset prevalent in our society.
 ---
 
 *Originally published on [A Student's Diary](https://believeinyou21.wordpress.com/2013/03/26/the-darkest-hour/).*

@@ -7,7 +7,7 @@ comments:     true
 hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/06/28/visualizing-package-performance-using-rperform-and-grammar-of-graphics/
 description: >
-  Replace ‘picture’ in the above quote with ‘data visualization’ and it will still ring true; maybe even more so. To provide valuable insights to package developers is exactly what Rperform strives to do through it’s visualization functions.
+  In a nutshell, Rperform is an R package that allows package developers to track and visualize quantitative performance metrics of their code, over time.
 ---
 
 *Originally published on [Tech and Mortals](https://techandmortals.wordpress.com/2016/06/28/visualizing-package-performance-using-rperform-and-grammar-of-graphics/).*
