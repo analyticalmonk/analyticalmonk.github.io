@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "Of systems, education and entrepreneurship"
-categories:   [tech-and-mortals]
-tags:         [Education, entrepreneurship, FairObserver, featured, India, innovation, Opinion, R&D]
+categories:   [startup]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2015/08/27/of-systems-education-and-entrepreneurship/
 description: >
   The two Steves revolutionized the PC industry, a certain Mark started on a quest to connect the world, and Ramesh aced the most competitive entrance exam there is.

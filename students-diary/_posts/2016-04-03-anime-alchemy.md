@@ -2,7 +2,6 @@
 layout:       post
 title:        Anime Alchemy
 categories:   [students-diary]
-tags:         [Anime, fullmetal alchemist, review, Entertainment]
 comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2016/04/03/anime-alchemy/

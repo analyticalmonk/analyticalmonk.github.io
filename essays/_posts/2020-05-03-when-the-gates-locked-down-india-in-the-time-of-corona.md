@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "When the gates locked down: India in the time of Corona"
-categories:   [tech-and-mortals]
-tags:         [India, lifelessons, Opinion]
+categories:   [essays]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2020/05/03/when-the-gates-locked-down-india-in-the-time-of-corona/
 description: >
   To say that a lot has happened since the year 2020 began is an understatement. My heart goes out to those battling, suffering, and grieving due to the COVID-19 pandemic all around the world.

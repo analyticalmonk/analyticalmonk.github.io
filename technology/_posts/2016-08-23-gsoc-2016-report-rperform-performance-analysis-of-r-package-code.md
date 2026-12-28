@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "GSoC 2016 Report – Rperform"
-categories:   [tech-and-mortals]
-tags:         [coding, DataScience, featured, github, GSoC 2016, innovation, OpenSource, Programming, R, Rperform, rstats]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/08/23/gsoc-2016-report-rperform-performance-analysis-of-r-package-code/
 description: >
   This project meant to deal primarily with development of Rperform’s functionalities to allow developers to obtain potential performance impacts of a pull request (PR) without having to merge, extension of the package’s existing performance metric measurement and visualization functions, and development of a coherent user interface for developers to interact with.

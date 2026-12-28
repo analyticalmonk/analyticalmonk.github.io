@@ -2,7 +2,6 @@
 layout:       post
 title:        "Documentary review: How the Beatles changed the world?"
 categories:   [students-diary]
-tags:         ["1960s", Beatles, counterculture, Documentary, Life, Movies, Music, pop music, review, uk, usa, Writing, Documentaries, Entertainment]
 comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2018/03/10/documentary-review-how-the-beatles-changed-the-world/

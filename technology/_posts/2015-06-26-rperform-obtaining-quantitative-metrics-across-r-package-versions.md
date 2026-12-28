@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "Rperform: Obtaining quantitative metrics across R package versions"
-categories:   [tech-and-mortals]
-tags:         [GSoC 2015, GSoC2015-R, R, Rperform]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2015/06/26/rperform-obtaining-quantitative-metrics-across-r-package-versions/
 description: >
   After almost a month since the start of the official coding period, the package Rperform is now ready with its initial suite of functions.

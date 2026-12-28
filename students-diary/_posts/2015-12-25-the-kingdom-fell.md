@@ -2,7 +2,6 @@
 layout:       post
 title:        The kingdom fell
 categories:   [students-diary]
-tags:         [flash fiction, short stories, stories, Fiction, Philosophy]
 comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2015/12/25/the-kingdom-fell/

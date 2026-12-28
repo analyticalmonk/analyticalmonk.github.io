@@ -2,7 +2,6 @@
 layout:       post
 title:        The pious recluse
 categories:   [students-diary]
-tags:         [Fiction, flash fiction, melancholy, short stories, Life]
 comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2014/11/09/the-pious-recluse-2/

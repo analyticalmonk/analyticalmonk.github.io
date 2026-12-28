@@ -3,7 +3,6 @@ layout:       post
 title:        The Darkest Hour
 date:         '2013-03-26 18:41:06'
 categories:   [students-diary]
-tags:         ["2012", "2013", Crime, God, india, Mohandas Karamchand Gandhi, New Delhi, Rape, Sexual assault, Victims, Violence and Abuse, Social Causes]
 comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2013/03/26/the-darkest-hour/

@@ -2,7 +2,6 @@
 layout:       post
 title:        "2017 in review: No point to it"
 categories:   [students-diary]
-tags:         ["2017", blog, Humanity, Life, Philosophy, Travel, Writing, yearinreview]
 comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2018/01/10/2017-in-review-no-point-to-it/

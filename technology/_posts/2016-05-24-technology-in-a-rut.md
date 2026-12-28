@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        Technology in a rut
-categories:   [tech-and-mortals]
-tags:         [buzzaldrin, entrepreneurship, facebook, featured, India, innovation, instagram, mit, op-ed, Opinion, reva, siliconvalley, startups, technology, yourstory]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/05/24/technology-in-a-rut/
 description: >
   The Apollo Mission, the controversy surrounding it’s verifiability notwithstanding, remains arguably the most audacious technological project ever undertaken successfully by humankind.

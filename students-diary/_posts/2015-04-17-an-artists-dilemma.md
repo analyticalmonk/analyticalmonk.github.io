@@ -2,7 +2,6 @@
 layout:       post
 title:        "An artist’s dilemma"
 categories:   [students-diary]
-tags:         [Artist, blog, heartbreak, Pain, Philosophy, writer, Writing]
 comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2015/04/17/an-artists-dilemma/

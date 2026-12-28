@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "R community update: announcing useR Delhi July meetup"
-categories:   [tech-and-mortals]
-tags:         [analytics, community, data, delhi, entrepreneurship, innovation, meetup, pandas, R, technology, DataScience, OpenSource]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2018/07/10/r-community-update-announcing-user-delhi-july-meetup/
 description: >
   It’s been a month since we’d started the group and I’m excited to announce that our first meetup is scheduled to take place on 14th July 2018, i.e. upcoming Saturday.
@@ -12,7 +10,7 @@ description: >
 
 *Originally published on [Tech and Mortals](https://techandmortals.wordpress.com/2018/07/10/r-community-update-announcing-user-delhi-july-meetup/).*
 
-In my [last post](/tech-and-mortals/2018-06-14-r-community-update-announcing-new-delhi-user-meetup-group/), I’d pointed out the importance of a local community and described how [Delhi NCR useR group](https://www.meetup.com/Delhi-NCR-useR-Group-R-programming-language/) came about. It’s been a month since we’d started the group and I’m excited to announce that our first meetup is scheduled to take place on 14th July 2018, i.e. upcoming Saturday. Venue for the event is [SocialCops](https://socialcops.com/) headquarters in Saket, New Delhi. As a budding community, support from established organizations is a big boost, and we’re grateful to SocialCops for coming onboard as mentors and venue partners.  
+In my [last post](/technology/2018-06-14-r-community-update-announcing-new-delhi-user-meetup-group/), I’d pointed out the importance of a local community and described how [Delhi NCR useR group](https://www.meetup.com/Delhi-NCR-useR-Group-R-programming-language/) came about. It’s been a month since we’d started the group and I’m excited to announce that our first meetup is scheduled to take place on 14th July 2018, i.e. upcoming Saturday. Venue for the event is [SocialCops](https://socialcops.com/) headquarters in Saket, New Delhi. As a budding community, support from established organizations is a big boost, and we’re grateful to SocialCops for coming onboard as mentors and venue partners.  
 **Event details can be found [on meetup](https://www.meetup.com/Delhi-NCR-useR-Group-R-programming-language/events/252391165) and you can RSVP [here](https://t.co/5Sy4HMSo2b) .**
 
 <figure>

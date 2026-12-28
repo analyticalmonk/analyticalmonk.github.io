@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "R community update: announcing useR Delhi December meetup and CFP"
-categories:   [tech-and-mortals]
-tags:         [community, delhi, FOSS, meetup, R, rconsortium, rstats, rstudio, socialcops, startups, technology, DataScience, OpenSource, Opinion]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2018/12/07/r-community-update-announcing-user-delhi-december-meetup-and-cfp/
 description: >
   Time really does fly. It’s been 5 months since Delhi NCR useR group had come into being and our first meetup.

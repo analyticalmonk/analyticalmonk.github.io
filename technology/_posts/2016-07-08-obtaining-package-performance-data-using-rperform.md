@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        Obtaining package performance data using Rperform
-categories:   [tech-and-mortals]
-tags:         [coding, data, DataScience, featured, github, Gsoc, GSoC 2016, OpenSource, Programming, R, Rperform, rstats]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/07/08/obtaining-package-performance-data-using-rperform/
 description: >
   In a previous post, I had discussed how Rperform uses the grammar of graphics approach to visualize an R package’s performance in terms of runtime and memory usage.
@@ -16,7 +14,7 @@ description: >
 >
 > – W. Edwards Deming
 
-In a previous [post](/tech-and-mortals/2016-06-28-visualizing-package-performance-using-rperform-and-grammar-of-graphics/), I had discussed how [Rperform](http://github.com/analyticalmonk/rperform/) uses the grammar of graphics approach to visualize an R package’s performance in terms of runtime and memory usage. The visualizations contribute significantly towards Rperform’s mission to allow package developers to quantify, analyze and visualize performance. However, at times you, the developer, might want to play with the data instead to perform analysis of your own. After going through this post, that is exactly what you would be able to do.
+In a previous [post](/technology/2016-06-28-visualizing-package-performance-using-rperform-and-grammar-of-graphics/), I had discussed how [Rperform](http://github.com/analyticalmonk/rperform/) uses the grammar of graphics approach to visualize an R package’s performance in terms of runtime and memory usage. The visualizations contribute significantly towards Rperform’s mission to allow package developers to quantify, analyze and visualize performance. However, at times you, the developer, might want to play with the data instead to perform analysis of your own. After going through this post, that is exactly what you would be able to do.
 
 ## Background
 

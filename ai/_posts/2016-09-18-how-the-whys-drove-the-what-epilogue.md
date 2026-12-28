@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "How the ‘why’s drove the ‘what’: Epilogue"
-categories:   [tech-and-mortals]
-tags:         [DataScience, Education, machinelearning, moocs, Opinion, tedtalks]
+categories:   [ai]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/09/18/how-the-whys-drove-the-what-epilogue/
 description: >
   As a deeply confused and somewhat optimistic sophomore, I was in a habit of taking witty quotes more seriously than most.

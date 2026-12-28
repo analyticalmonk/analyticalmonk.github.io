@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "R, Open Source and GSoC"
-categories:   [tech-and-mortals]
-tags:         [DataScience, featured, OpenSource, R, rstats]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2015/10/02/r-open-source-and-gsoc/
 description: >
   This blog post will concentrate on specific tips which should help anyone looking to get involved with The R-Project, or any R-centric Open-Source project, begin their journey.

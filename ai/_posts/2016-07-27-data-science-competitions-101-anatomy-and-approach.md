@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "Data Science Competitions 101: Anatomy and Approach"
-categories:   [tech-and-mortals]
-tags:         [analytics, analyticsvidhya, DataScience, featured, github, Kaggle, opensource, Programming, Python, R, rstats]
+categories:   [ai]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/07/27/data-science-competitions-101-anatomy-and-approach/
 description: >
   I recently participated in a weekend-long data science hackathon, titled ‘The Smart Recruits’. Organized by the amazing folks at Analytics Vidhya, it saw some serious competition.

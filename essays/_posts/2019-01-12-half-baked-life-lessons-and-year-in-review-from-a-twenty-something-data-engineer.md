@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        Half-baked life lessons from a twenty-something data engineer
-categories:   [tech-and-mortals]
-tags:         [coding, dataengineering, featured, google, innovation, lifelessons, Opinion, Programming, technology]
+categories:   [essays]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2019/01/12/half-baked-life-lessons-and-year-in-review-from-a-twenty-something-data-engineer/
 description: >
   If the title didn’t give it away, allow me to be explicit in the spirit of the Zen of Python. Don’t expect much out of reading this post.

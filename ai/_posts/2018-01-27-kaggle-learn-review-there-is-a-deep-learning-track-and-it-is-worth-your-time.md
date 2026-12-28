@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "Kaggle Learn review: there is a deep learning track and it is worth your time"
-categories:   [tech-and-mortals]
-tags:         [coding, data, featured, google, innovation, Kaggle, keras, machinelearning, Opinion, Programming, Python, technology, DataScience, Education]
+categories:   [ai]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2018/01/27/kaggle-learn-review-there-is-a-deep-learning-track-and-it-is-worth-your-time/
 description: >
   Right from my undergrad days when I was starting out with machine learning to this date, my admiration for Kaggle continues to grow.

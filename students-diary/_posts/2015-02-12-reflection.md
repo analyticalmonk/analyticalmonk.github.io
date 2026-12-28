@@ -2,7 +2,6 @@
 layout:       post
 title:        Reflection
 categories:   [students-diary]
-tags:         [Crime, Fiction, Philosophy, short stories]
 comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2015/02/12/reflection/

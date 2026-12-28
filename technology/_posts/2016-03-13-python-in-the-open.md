@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "Python in the open!"
-categories:   [tech-and-mortals]
-tags:         [DataScience, featured, OpenSource, Programming, Python]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/03/13/python-in-the-open/
 description: >
   For the last two years or so, I have been involved with Python in an on-off relationship of sorts.

@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "R community update: announcing New Delhi useR meetup group"
-categories:   [tech-and-mortals]
-tags:         [community, data, delhi, featured, FOSS, India, linuxfoundation, meetup, Programming, R, rconsortium, rstats, rstudio, technology, DataScience, OpenSource]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2018/06/14/r-community-update-announcing-new-delhi-user-meetup-group/
 description: >
   Over the past few years, R’s adoption has grown rapidly throughout the world. Much of it can be attributed to the growth of ‘data science’ as a domain.

@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "Digging into GSoC Data: Scraping 101 (Part 1)"
-categories:   [tech-and-mortals]
-tags:         [DataScience, featured, Gsoc, OpenSource, Programming, Python]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/04/07/digging-into-gsoc-data-scraping-101/
 description: >
   Over the last few months, I have played around with data quite a bit.

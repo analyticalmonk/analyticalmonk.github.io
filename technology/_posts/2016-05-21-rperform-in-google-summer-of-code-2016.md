@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        Rperform in Google Summer of Code 2016
-categories:   [tech-and-mortals]
-tags:         [coding, DataScience, featured, Gsoc, GSoC 2016, OpenSource, Programming, R, Rperform, rstats, userinterface]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/05/21/rperform-in-google-summer-of-code-2016/
 description: >
   Rperform had started as a GSoC 2015 project with an aim to “to provide a package with functions that make it easy for R package developers to track quantitative performance metrics of their code, over time.”

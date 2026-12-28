@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "R community update: announcing sessions for useR Delhi December meetup"
-categories:   [tech-and-mortals]
-tags:         [coding, community, data, delhi, entrepreneurship, FOSS, India, innovation, meetup, Programming, R, rstats, rstudio, technology, visualizations, DataScience, OpenSource]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2018/12/13/r-community-update-announcing-sessions-for-upcoming-user-delhi-meetup/
 description: >
   As referenced in my last blog post, useR Delhi NCR is all set to host our second meetup on 15th December, i.e. upcoming Saturday. We’ve finalized two exciting speaker sessions for the same.

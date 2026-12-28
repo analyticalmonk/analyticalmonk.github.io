@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "Open Source: The itch, the hustle and the merge"
-categories:   [tech-and-mortals]
-tags:         [analytics, coding, featured, FOSS, OpenSource, pandas, Programming, Python, technology, Opinion]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2017/05/02/open-source-the-itch-the-hustle-and-the-merge/
 description: >
   There are two things that might be useful to know before we really dive in: who’s the nut-job who wrote this and why did he do it?

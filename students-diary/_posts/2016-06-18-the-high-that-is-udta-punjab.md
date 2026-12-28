@@ -2,7 +2,6 @@
 layout:       post
 title:        The high that is Udta Punjab
 categories:   [students-diary]
-tags:         [AliaBhatt, Bollywood, DilhitDosanjh, Drugs, india, KareenaKapoor, MovieReview, Movies, Punjab, review, ShahidKapoor, UdtaPunjab, Entertainment, Philosophy]
 comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2016/06/18/the-high-that-is-udta-punjab/

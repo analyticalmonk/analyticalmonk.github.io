@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        Analyze pull requests and Travis builds using Rperform
-categories:   [tech-and-mortals]
-tags:         [DataScience, dataviz, github, Gsoc, GSoC 2016, OpenSource, Programming, R, Rperform, rstats]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/09/05/analyze-pull-requests-and-travis-builds-using-rperform/
 description: >
   In previous posts, I had discussed how Rperform can be used to obtain and visualize package performance data.
@@ -15,7 +13,7 @@ description: >
 > *Always code as if the guy who ends up maintaining your code will be a violent psychopath who knows where you live.*  
 > *– Martin Golding*
 
-In previous posts, I had discussed how [Rperform](http://github.com/analyticalmonk/rperform/) can be used to [obtain](/tech-and-mortals/2016-07-08-obtaining-package-performance-data-using-rperform/) and [visualize](/tech-and-mortals/2016-06-28-visualizing-package-performance-using-rperform-and-grammar-of-graphics/) package performance data. However, real-world software development is a collaborative process. Thus, automating performance testing for your package is not only a good idea, it’s a critical one; testing projects locally might not be good enough. This post will cover usage of Rperform with Travis CI for automated performance testing. **More importantly, we will be able to assess performance impact of incoming PRs**.
+In previous posts, I had discussed how [Rperform](http://github.com/analyticalmonk/rperform/) can be used to [obtain](/technology/2016-07-08-obtaining-package-performance-data-using-rperform/) and [visualize](/technology/2016-06-28-visualizing-package-performance-using-rperform-and-grammar-of-graphics/) package performance data. However, real-world software development is a collaborative process. Thus, automating performance testing for your package is not only a good idea, it’s a critical one; testing projects locally might not be good enough. This post will cover usage of Rperform with Travis CI for automated performance testing. **More importantly, we will be able to assess performance impact of incoming PRs**.
 
 ## Background
 
@@ -154,7 +152,7 @@ git commit -m "Configured Travis CI to run Rperform"
 
 ## How it works?
 
-As explained in a [previous post](/tech-and-mortals/2016-07-08-obtaining-package-performance-data-using-rperform/), [Rperform](https://github.com/analyticalmonk/Rperform) can be used for performance testing by analyzing a package’s test files. In PRDemo_Rperform’s case, there are [two types of functions](https://github.com/analyticalmonk/PRDemo_Rperform/tree/master/R) which need to be analyzed. We do so by running Rperform commands, written into the .travis.yml file as environment variables in the previous section, on the [packages’s test files](https://github.com/analyticalmonk/PRDemo_Rperform/tree/master/tests/testthat).
+As explained in a [previous post](/technology/2016-07-08-obtaining-package-performance-data-using-rperform/), [Rperform](https://github.com/analyticalmonk/Rperform) can be used for performance testing by analyzing a package’s test files. In PRDemo_Rperform’s case, there are [two types of functions](https://github.com/analyticalmonk/PRDemo_Rperform/tree/master/R) which need to be analyzed. We do so by running Rperform commands, written into the .travis.yml file as environment variables in the previous section, on the [packages’s test files](https://github.com/analyticalmonk/PRDemo_Rperform/tree/master/tests/testthat).
 
 The performance test results generated (as webpages) for the PRDemo_Rperform can be found here: <https://github.com/analyticalmonk/PRDemo_Rperform/tree/gh-pages/Rperform>. Latest build results can be directly viewed here: <https://analyticalmonk.github.io/PRDemo_Rperform/Rperform>.
 

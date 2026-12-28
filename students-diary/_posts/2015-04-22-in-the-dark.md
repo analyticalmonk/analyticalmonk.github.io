@@ -2,7 +2,6 @@
 layout:       post
 title:        In the dark
 categories:   [students-diary]
-tags:         ["2015", creative writing, short stories, stories, Fiction]
 comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2015/04/22/in-the-dark/

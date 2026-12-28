@@ -2,7 +2,6 @@
 layout:       post
 title:        Engineering Myths
 categories:   [students-diary]
-tags:         ["2016", college, Collegelife, india, Life, NIT Surat, Philosophy, youth]
 comments:     true
 hidden:       true
 original_url: https://believeinyou21.wordpress.com/2016/05/07/engineering-myths/

@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        "GSoC 2015: Tracking changes in performance metrics of R Code"
-categories:   [tech-and-mortals]
-tags:         [featured, GSoC 2015, GSoC2015-R, R]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2015/05/19/gsoc-2015-tracking-changes-in-performance-metrics-of-r-code/
 description: >
   This is the first in a series of posts I will write as I work through the summer on my project as a part of Google Summer of Code 2015.

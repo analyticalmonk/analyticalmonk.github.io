@@ -1,10 +1,8 @@
 ---
 layout:       post
 title:        Visualizing package performance using Rperform and Grammar of Graphics
-categories:   [tech-and-mortals]
-tags:         [DataScience, datavisualization, dataviz, featured, github, Gsoc, GSoC 2016, OpenSource, R, Rperform, rstats, visualizations]
+categories:   [technology]
 comments:     true
-hidden:       true
 original_url: https://techandmortals.wordpress.com/2016/06/28/visualizing-package-performance-using-rperform-and-grammar-of-graphics/
 description: >
   In a nutshell, Rperform is an R package that allows package developers to track and visualize quantitative performance metrics of their code, over time.
@@ -24,7 +22,7 @@ In a nutshell, Rperform is an R package that allows package developers to track 
 
 ## Visualizing package performance across two branches
 
-As discussed in a [previous blog post](/tech-and-mortals/2016-05-21-rperform-in-google-summer-of-code-2016/), data visualizations, UI and Travis-CI integration are the focal points of this year’s [GSoC](http://summerofcode.withgoogle.com/) for Rperform.
+As discussed in a [previous blog post](/technology/2016-05-21-rperform-in-google-summer-of-code-2016/), data visualizations, UI and Travis-CI integration are the focal points of this year’s [GSoC](http://summerofcode.withgoogle.com/) for Rperform.
 
 <figure>
   <img src="/assets/img/tech-and-mortals/gsoc-2016.png" alt="gsoc2016" />
