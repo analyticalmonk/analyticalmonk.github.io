@@ -53,8 +53,10 @@ menu:
     url:               /
   - title:             Tinkering
     url:               /projects/
-  - title:             Old blog
-    url:               https://techandmortals.wordpress.com
+  - title:             Tech and Mortals
+    url:               /tech-and-mortals/
+  - title:             A Student's Diary
+    url:               /students-diary/
   - title:             Contact me
     url:               mailto:akashtndn@gmail.com
 
