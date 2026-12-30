@@ -72,7 +72,7 @@ main > .projects li { margin: 14px 0; }
 .highlight .m, .highlight .mi, .highlight .mf, .highlight .no { color: #9a4a00; }
 
 /* ---- homepage ---- */
-@media (min-width: 1700px) and (min-height: 900px) { .home { font-size: 18px; } }
+@media (min-width: 1700px) and (min-height: 940px) { .home { font-size: 18px; } }
 @media (min-width: 2200px) and (min-height: 1100px) { .home { font-size: 20px; } }
 #page { max-width: 46em; margin: 0 auto; padding: 60px 20px 86px; }
 #page h1 { font-size: 1.75em; }
@@ -121,19 +121,19 @@ main > .projects li { margin: 14px 0; }
 .wide #l4 { grid-area: 4 / 1 / 5 / -1; height: auto; }
 .wide .links { grid-area: 5 / 1 / 6 / -1; align-self: start; }
 .wide #mountain-space { grid-area: 6 / 1 / 7 / -1; height: auto; }
-.wide .bio { max-width: 37em; font-size: 1.0625em; line-height: 1.6; padding-top: 8px; text-wrap: pretty; }
+.wide .bio { max-width: 46em; font-size: 1.0625em; line-height: 1.6; padding-top: 8px; text-wrap: pretty; }
 .wide .bio p { margin-bottom: 10px; }
-.wide .bio div p { display: inline; }
 .wide .posts li { margin: 3px 0; }
 .wide .projects li { margin: 5px 0; }
 @media (min-width: 1200px) and (max-width: 1279px) { .wide #page { grid-template-columns: 1.4fr 1fr; column-gap: 2em; } }
 /* short laptop windows: one post fewer and a tighter intro, so the page still fits */
-@media (min-width: 1200px) and (max-height: 789px) {
+@media (min-width: 1200px) and (max-height: 859px) {
   .wide { --mtn4: 5.4em; }
   .wide .posts li:last-child { display: none; }
-  .wide .bio { max-width: 39em; font-size: 1em; line-height: 1.55; padding-top: 4px; }
-  .wide .bio p { margin-bottom: 8px; }
+  .wide .bio { font-size: 1em; line-height: 1.5; padding-top: 4px; }
+  .wide .bio p { margin-bottom: 6px; }
 }
+@media (min-width: 1200px) and (max-height: 749px) { .wide .posts li:nth-child(4) { display: none; } }
 /* shorter still: the page fits while it is still, and only the mountain below makes it longer */
 @media (min-width: 1200px) and (max-height: 719px) {
   .wide #page { grid-template-rows: auto var(--gap4) auto var(--sea4) auto minmax(var(--mtn4), 1fr); }
@@ -141,7 +141,6 @@ main > .projects li { margin: 14px 0; }
 }
 @media (min-width: 1200px) and (max-height: 639px) {
   .wide { --gap4: 5em; }
-  .wide .posts li:nth-child(4) { display: none; }
 }
 
 /* narrow windows and phones: one compact column that opens up. The script sets these heights */
@@ -149,6 +148,7 @@ main > .projects li { margin: 14px 0; }
 .narrow .gap, .narrow #mountain-space, .narrow #page { transition: height .8s cubic-bezier(.3,.9,.3,1), padding .8s cubic-bezier(.3,.9,.3,1); }
 .narrow .extra, .narrow .compact { overflow: hidden; transition: max-height .8s cubic-bezier(.3,.9,.3,1), opacity .5s, margin .8s, visibility 0s; }
 .narrow .extra { max-height: 40em; }
+.narrow .bio .extra { display: block; }
 .narrow .compact { display: block; }
 .narrow.plain .extra, .narrow.awake .compact { max-height: 0; opacity: 0; visibility: hidden; margin-top: 0; margin-bottom: 0; transition: max-height .8s, opacity .3s, margin .8s, visibility 0s .8s; }
 .narrow.plain .compact { max-height: 8em; margin: 0; }
