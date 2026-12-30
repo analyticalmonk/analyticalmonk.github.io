@@ -1,22 +1,11 @@
 ---
-# This page uses Hydejack's `about` layout, which shows the primary author's picture and about text at the top.
-# You can change it to the regular `page` layout if you want.
-layout: about
-
-# The title of the page.
+layout: page
 title: About
-
-# Write a short (~150 characters) description of each blog post.
-# This description is used to preview the page on search engines, social media, etc.
 description: >
-  About page of Akash Tandon's personal homepage
-
-# You can show the description on the page by deleting this line:
-hide_description: true
-
-# # TODO
-# image: /assets/img/blog/hydejack-8.png
+  Akash Tandon builds AI systems that operate on messy, real-world data. Co-founder of Looppanel (since acquired) and co-author of Advanced Analytics with PySpark.
 ---
+
+<img class="headshot" src="/assets/img/headshot.jpg" alt="Akash Tandon">
 
 I think a lot about a lot of things and try not to [think at all](https://www.headspace.com/meditation-101/what-is-meditation) at times. I build AI systems that operate on messy, real-world data - the kind that doesn't fit neatly into a demo. My expertise lies in shipping LLM-powered features into production, building software products from scratch and [researching things for no good reason](https://www.youtube.com/watch?v=lmTmGLzPVyM).
 

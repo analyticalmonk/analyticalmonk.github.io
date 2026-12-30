@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.title != site.title %}{{ page.title | strip_html }} | {% endif %}{{ site.title }}</title>
+{% seo title=false %}
+{% feed_meta %}
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%s' }}">
+{% if jekyll.environment == 'production' %}{% include analytics.html %}{% endif %}
+</head>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+{% if page.body_class == 'home' %}
+{{ content }}
+{% else %}
+<div class="column">
+  <header class="site-head">
+    <a class="name" href="/">Akash Tandon</a>
+    <a class="figure" href="/" aria-hidden="true" tabindex="-1"><img src="/assets/icons/figure.svg" alt="" width="26" height="54"></a>
+    <nav aria-label="Main">
+      <a href="/blog/">Blog</a>
+      <a href="/projects/">Tinkering</a>
+      <a href="/about/">About</a>
+    </nav>
+    {% include ink-line.html %}
+  </header>
+  <main>
+{{ content }}
+  </main>
+  {% include ink-line.html %}
+  <footer class="links">{% include links.html %} <a href="/feed.xml">RSS</a></footer>
+</div>
+{% endif %}
+</body>
+</html>

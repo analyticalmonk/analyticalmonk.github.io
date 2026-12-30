@@ -3,7 +3,6 @@ layout: projects
 title: Tinkering
 description: >
   Small experiments, side projects and tools I have built over the years.
-hide_description: true
 permalink: /projects/
 ---
 

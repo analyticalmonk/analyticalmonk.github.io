@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{% assign category = site.pages | where: 'slug', page.categories[0] | first %}
+<article>
+  <h1>{{ page.title }}</h1>
+  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time> in <a href="{{ category.url }}">{{ category.title }}</a></p>
+  <div class="prose">
+{% if page.image != '/assets/share.png' %}{% unless content contains page.image %}<img class="lead" src="{{ page.image }}" alt="">{% endunless %}{% endif %}
+{{ content }}
+  </div>
+</article>
+{% include ink-line.html %}
+<section>
+  <h2>More writing</h2>
+{% if page.hidden %}{% assign others = site.categories['students-diary'] %}{% else %}{% assign others = site.posts | where_exp: 'p', 'p.hidden != true' %}{% endif %}
+{% assign others = others | where_exp: 'p', 'p.url != page.url' | slice: 0, 3 %}
+{% include post-list.html posts=others %}
+  <p class="more"><a href="{% if page.hidden %}/students-diary/{% else %}/blog/{% endif %}">All posts</a></p>
+</section>
+{% if page.comments and jekyll.environment == 'production' %}{% include comments.html %}{% endif %}

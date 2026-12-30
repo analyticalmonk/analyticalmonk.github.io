@@ -1,30 +1,15 @@
-# Hydejack Starter Kit
+# akashtandon.in
 
-A quicker, cleaner way to get started blogging with [Hydejack](https://hydejack.com/).
+My personal website and blog. Built with Jekyll, no theme, and hosted on GitHub Pages.
 
-## Quick Start
-### Running locally
-1. Clone repository (git users), or [download] and unzip.
-2. Open terminal, `cd` into root directory (where `_config.yml` is located)
-3. Run `bundle install` [^1]
-4. Run `bundle exec jekyll serve`
-5. Open <http://localhost:4000/>
+```bash
+bundle install
+bundle exec jekyll serve   # http://localhost:4000
+```
 
-### GitHub Pages
-1. Fork this repository.
-2. Go to **Settings**, rename repository to `<your github username>.github.io` (without the `<` `>`)
-3. Edit `_config.yml` (you can do this directly on GitHub)
-    1. Change `url` to `https://<your github username>.github.io` (without the `<` `>`)
-    2. Change `baseurl` to `''` (empty string)
-    3. **Commit changes**.
-4. Go to **Settings** again, look for **GitHub Pages**, set **Source** to **master branch**.
-5. Click **Save** and wait for GitHub to set up your new blag.
+- **Homepage:** `index.html`. The stick figure and its drawings are in `assets/js/figure.js`.
+- **Posts:** `<category>/_posts/YYYY-MM-DD-title.md`. `hidden: true` keeps a post out of the main blog list.
+- **Projects:** one file each in `_projects/`. Adding a `home:` line also puts it on the homepage.
+- **Styles:** `assets/css/site.css`.
 
-## What's next?
-* Open files and read the comments
-* Read the [docs](https://hydejack.com/docs/)
-* Buy the [PRO version](https://hydejack.com/download/) to get the project and resume layout, newsletter subscription box, custom forms, and more.
-
-[^1]: Requires Bundler. Install with `gem install bundler`.
-
-[download]: https://github.com/hydecorp/hydejack-starter-kit/archive/master.zip
+Analytics and comments only load in production builds (`JEKYLL_ENV=production`, which GitHub Pages sets).

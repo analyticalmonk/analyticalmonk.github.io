@@ -1,0 +1,11 @@
+---
+layout: default
+title: Blog
+description: Everything Akash Tandon has written here, on AI, software, startups and other things.
+permalink: /blog/
+redirect_from: /page-2/
+---
+<h1>Blog</h1>
+<p class="more"><a href="/ai/">AI</a> <a href="/technology/">Technology</a> <a href="/startup/">Startup</a> <a href="/essays/">Essays</a> <a href="/students-diary/">A Student's Diary</a></p>
+{% assign posts = site.posts | where_exp: 'p', 'p.hidden != true' %}
+{% include post-list.html posts=posts %}

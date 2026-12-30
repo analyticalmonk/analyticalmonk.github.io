@@ -1,6 +1,68 @@
 ---
-layout: blog
-title: Personal Homepage
-cover: true
-<!-- image: /assets/img/hydejack-8.png -->
+layout: default
+title: Akash Tandon
+description: I build AI systems that operate on messy, real-world data. I write about AI progress, shipping AI features in production, and founder lessons.
+body_class: home
 ---
+{% assign posts = site.posts | where_exp: 'p', 'p.hidden != true' %}
+{% assign projects = site.projects | where_exp: 'p', 'p.home' | sort: 'date' | reverse %}
+<script>
+  /* Set before anything is painted: the layout, and that the drawings will be there. */
+  document.body.classList.add('drawn', 'plain', matchMedia('(min-width: 1200px)').matches ? 'wide' : 'narrow');
+</script>
+
+<main id="page">
+  <header id="intro">
+    <div id="namerow">
+      <h1>Akash Tandon</h1>
+      <button id="switch" type="button"><span>make it move</span><canvas aria-hidden="true"></canvas></button>
+    </div>
+    <div class="bio">
+      <p>I build AI systems that operate on messy, real-world data - the kind that doesn't fit neatly into a demo. I co-founded Looppanel (since acquired) and co-wrote <em>Advanced Analytics with PySpark</em> (O'Reilly).</p>
+      <div>
+        <p class="extra">I write mostly about AI progress, shipping AI features in production, and founder lessons.</p>
+        <p>Away from the computer, I run, lift, trek, write and make coffee.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="gap" id="l2"></div>
+
+  <section id="writing">
+    <h2>Writing</h2>
+    <ul class="posts">
+      {% for post in posts limit: 5 %}
+      <li{% if forloop.index > 3 %} class="extra"{% endif %}><span class="yr">{{ post.date | date: '%Y' }}</span><a href="{{ post.url }}">{{ post.title }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="more"><a href="/blog/">All posts</a> <a href="/students-diary/">A Student's Diary</a></p>
+  </section>
+
+  <div class="gap" id="l3"></div>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul class="projects extra">
+      {% for project in projects %}
+      <li><a href="{{ project.link }}">{{ project.title }}</a> - {{ project.home }}</li>
+      {% endfor %}
+    </ul>
+    <p class="more extra"><a href="/projects/">More</a></p>
+    <p class="compact">{% for project in projects %}<a href="{{ project.link }}">{{ project.title }}</a> · {% endfor %}<a href="/projects/">More</a></p>
+  </section>
+
+  <div class="gap" id="l4"></div>
+  <nav class="links" aria-label="Main"><a href="/about/">About</a> {% include links.html %}</nav>
+  <div id="mountain-space"></div>
+</main>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="hits">
+  <button type="button" aria-label="Send the figure to the desk" data-label="type"></button>
+  <button type="button" aria-label="Send the figure to the barbell" data-label="lift"></button>
+  <button type="button" aria-label="Send the figure to bowl" data-label="bowl"></button>
+  <button type="button" aria-label="Send the figure for a swim" data-label="swim"></button>
+  <button type="button" aria-label="Send the figure up the mountain" data-label="climb"></button>
+</div>
+<button id="float" type="button">make it stop</button>
+<script src="/assets/js/figure.js?v={{ site.time | date: '%s' }}"></script>

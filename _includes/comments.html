@@ -1,0 +1,9 @@
+<section class="comments" aria-label="Comments">
+  <div id="disqus_thread"></div>
+  <noscript>Please enable JavaScript to see the comments.</noscript>
+  <script>
+    /* Threads are matched by URL, so this must stay the post's canonical address. */
+    window.disqus_config = function () { this.page.url = {{ page.url | absolute_url | jsonify }}; this.page.title = {{ page.title | jsonify }}; };
+  </script>
+  <script async src="https://{{ site.disqus }}.disqus.com/embed.js" data-timestamp="{{ site.time | date: '%s' }}"></script>
+</section>
