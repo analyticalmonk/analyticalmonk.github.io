@@ -109,6 +109,8 @@ main > .projects li { margin: 14px 0; }
 #hits button:nth-child(3)::after, #hits button:nth-child(5)::after, .narrow #hits button:nth-child(4)::after { left: 45%; bottom: 8px; }
 
 .bio span { display: block; margin-top: .2em; } /* each starts on a new line */
+.bio span span { display: inline; }
+.narrow.plain .bio span span { display: none; }
 
 /* wide windows: two columns that fill one screen */
 .wide { --gap4: 5.2em; --sea4: 3em; --mtn4: 5.8em; }
