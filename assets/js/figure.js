@@ -727,6 +727,7 @@ function placeHits(g) {
     [g.xdesk - 62 * s, g.y2 - 66 * s, 82 * s, 66 * s], [g.xbar - 42 * s, g.y3 - 34 * s, 84 * s, 34 * s],
     [g.xbowl - 8 * s, g.y3 - 44 * s, g.xstump - g.xbowl + 20 * s, 44 * s], [g.tl, g.y4 - 14 * s, g.W, 38 * s], [mount, g.ys - 6, g.xb - mount, g.yg - g.ys + 6]];
   boxes.forEach(([x, y, w, h], i) => Object.assign(hits.children[i].style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }));
+  hits.style.height = g.height + 'px';
   [...hits.children].forEach((b, i) => b.classList.toggle('here', D.stop === i + 1));
 }
 
@@ -795,7 +796,7 @@ function geometry() {
   const tl = r.left + parseFloat(cs.paddingLeft), tr = r.right - parseFloat(cs.paddingRight), W = tr - tl;
   // in the compact page the figure is small, and grows with the gaps as it opens
   const s = wide() ? scale() : clamp(box('#l2').height / 140, 0.45, scale());
-  const ext = wide() ? 46 * u : innerWidth >= 720 ? 62 : 22;
+  const ext = wide() ? 46 * u : innerWidth >= 720 ? clamp(tl - 14, 22, 62) : 22;
   const g = { s, tl, tr, W, ext, width: document.documentElement.clientWidth, height: r.bottom + scrollY,
     y1: box('#namerow').bottom + scrollY - 2, y2: box('#l2').bottom + scrollY - 9, yg: box('#mountain-space').bottom + scrollY - 4,
     a1: tl - (wide() ? 8 : ext), b1: tr + ext, // the ends of the lines
@@ -830,14 +831,16 @@ let rest = null;
 function measureRest() {
   const root = document.documentElement.style, u = unit();
   const gaps = { '--pad': [12, 0.2], '--g-desk': [46 * u, 0.2], '--g-bar': [46 * u, 0.2], '--g-sea': [44 * u, 0.1] };
-  document.body.classList.add('measure');
+  const body = document.body, was = body.className;
+  body.classList.remove('awake'); body.classList.add('plain', 'measure');
   for (const k in gaps) root.setProperty(k, gaps[k][0] + 'px');
   const spare = Math.min(260, Math.max(0, document.documentElement.clientHeight - $('#page').getBoundingClientRect().height - 2));
   rest = {};
   for (const k in gaps) rest[k] = Math.floor(gaps[k][0] + spare * gaps[k][1]) + 'px';
   for (const k in rest) root.setProperty(k, rest[k]);
-  document.body.offsetHeight;
-  document.body.classList.remove('measure');
+  body.className = was + ' measure';
+  body.offsetHeight;
+  body.className = was;
 }
 // back to still: the drawings sink into their lines while the page folds back up
 function fold() {
@@ -857,10 +860,10 @@ function show(changed) {
   body.toggle('wide', wide()); body.toggle('narrow', !wide());
   seed = 0;
   drawSwitch(stand()); // sizes its canvas, which the measuring below depends on
-  if (!wide() && !rest) { body.remove('awake'); body.add('plain'); measureRest(); }
+  if (!wide() && !rest) measureRest();
+  if (!changed) body.add('measure'); // on load the page opens at once, so the browser can find its place again
   body.toggle('awake', awake); body.toggle('plain', !awake);
   switchText.textContent = awake ? 'make it stop' : 'make it move';
-  floatBtn.classList.remove('show');
   document.documentElement.style.setProperty('--tail', '0px');
   D.free = wide();
   sizeGaps();
@@ -868,11 +871,14 @@ function show(changed) {
     reset(changed && !still() ? standing : null);
     Object.assign(D, { want: 0, idle: 0, gentle: true });
     age = changed ? 0 : 9; clock = 0; last = null;
+    makeRoom();
     raf = requestAnimationFrame(tick);
   } else {
     if (changed && !still()) fold(); else paintStill();
     waveTimer = setTimeout(wave, 2000);
   }
+  document.body.offsetHeight;
+  body.remove('measure');
 }
 function frame(dt) {
   clock += dt; age += dt;
@@ -896,10 +902,16 @@ new IntersectionObserver(([e]) => floatBtn.classList.toggle('show', !e.isInterse
 [...hits.children].forEach((b, i) => b.addEventListener('click', () => sendTo(i + 1)));
 
 wideQuery.addEventListener('change', () => { rest = null; show(); });
+const pageWidth = () => document.documentElement.clientWidth;
+let lastWidth = pageWidth();
 addEventListener('resize', () => {
   sizeGaps();
-  if (awake) { D.x = null; D.mode = 'ledge'; D.override = null; }
+  if (awake) {
+    rest = null;
+    if (pageWidth() !== lastWidth) { D.x = null; D.mode = 'ledge'; D.override = null; } // a phone's address bar changes only the height
+  }
   else { if (!wide()) measureRest(); drawSwitch(stand()); paintStill(); }
+  lastWidth = pageWidth();
 });
 new ResizeObserver(() => { if (!awake && !folding) paintStill(); }).observe($('#page'));
 document.addEventListener('visibilitychange', () => {

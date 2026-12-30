@@ -8,7 +8,8 @@ body_class: home
 {% assign projects = site.projects | where_exp: 'p', 'p.home' | sort: 'date' | reverse %}
 <script>
   /* Set before anything is painted: the layout, and that the drawings will be there. */
-  document.body.classList.add('drawn', 'plain', matchMedia('(min-width: 1200px)').matches ? 'wide' : 'narrow');
+  document.body.classList.add('drawn', matchMedia('(min-width: 1200px)').matches ? 'wide' : 'narrow');
+  try { document.body.classList.add(localStorage.getItem('awake') === '1' ? 'awake' : 'plain'); } catch (e) { document.body.classList.add('plain'); }
 </script>
 
 <main id="page">
