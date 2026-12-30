@@ -56,4 +56,4 @@ I've been interested in entrepreneurship and startups for a long time now. Since
 
 - Until December 2019, I worked as a senior data engineer with [Atlan](https://atlan.com/). Here, I was part of the team working on the company's core offering, an on-premise enterprise data management, and governance platform.
 
-If you're building something ambitious and technically grounded - especially around AI infrastructure, RL environments or enterprise AI - I'd like to hear about it. Drop a line via [mail](mailto:akashtndn@gmail.com), [X](https://x.com/AkashTandon) or [LinkedIn](https://www.linkedin.com/in/akashtandon/).
+I'm open to consulting, especially around enterprise AI, AI infrastructure or RL environments. If you're building something ambitious and think I can help, I'd love to hear about it. Drop a line via [mail](mailto:akashtndn@gmail.com), [X](https://x.com/AkashTandon) or [LinkedIn](https://www.linkedin.com/in/akashtandon/).
