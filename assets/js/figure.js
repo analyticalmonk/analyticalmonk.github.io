@@ -113,6 +113,7 @@ function drawSide(ctx, p, st, w) {
   }
   ctx.lineWidth = w * 0.75;
   shape(ctx, [at(-2, -5.5), at(14, -5), at(29, -6.5), at(33, 0), at(29, 6.5), at(14, 5), at(-2, 5.5)], st.shirt, st.ink, 41, 0.5);
+  if (p.gear) { ctx.lineWidth = 1.6; shape(ctx, [at(6, -4), at(6, 5), at(17, 5.5), at(17, -4)], '#fff', st.ink, 45, 0.2); } // race bib
 
   ctx.lineWidth = w * 0.8;
   circle(ctx, head[0], head[1], 10, st.skin, st.ink, 51, 0.45);
@@ -120,6 +121,13 @@ function drawSide(ctx, p, st, w) {
   ctx.beginPath(); ctx.moveTo(head[0] - 8, head[1] - 6);
   ctx.quadraticCurveTo(head[0] - 3 + noise(52), head[1] - 16 + noise(53), head[0] + 7, head[1] - 8); ctx.stroke();
   circle(ctx, head[0] + 4.6, head[1] - 1.5, 1.7, INK);
+  if (p.gear) { // headband, its ends flying behind
+    ctx.strokeStyle = st.shirt; ctx.lineWidth = 3.6;
+    stroke(ctx, [[head[0] - 9.5, head[1] - 3], [head[0] + 9, head[1] - 5.5]], 55, 0.2);
+    ctx.lineWidth = 2.6;
+    stroke(ctx, [[head[0] - 10, head[1] - 3], [head[0] - 17, head[1] - 5], [head[0] - 24, head[1] - 2]], 56, 2.4);
+    stroke(ctx, [[head[0] - 10, head[1] - 3], [head[0] - 16, head[1]], [head[0] - 21, head[1] + 4]], 57, 2.4);
+  }
   ctx.lineWidth = 1.5; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(head[0] + 3.5, head[1] + 4);
   ctx.quadraticCurveTo(head[0] + 6, head[1] + 5.5, head[0] + 8, head[1] + 3.5); ctx.stroke();
 
@@ -395,6 +403,20 @@ function splashes(ctx, x, y, s, face, phase, color) {
 function inFigureSpace(ctx, x, y, s, face, fn) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s * face, s); fn(); ctx.restore();
 }
+// two posts and a chequered banner, 62 wide and just taller than the figure with its arms up
+function finishLine(ctx, taped) {
+  ctx.strokeStyle = INK; ctx.lineWidth = 3.4;
+  for (const x of [0, 62]) stroke(ctx, [[x, 0], [x, -120]], 240 + x, 0.7);
+  ctx.lineWidth = 2; shape(ctx, [[-2, -121], [64, -121], [64, -104], [-2, -104]], '#fff', INK, 242, 0.3);
+  ctx.fillStyle = INK;
+  for (let i = 0; i < 16; i++) if ((i + (i >> 3)) % 2) ctx.fillRect(-1 + (i & 7) * 8, i < 8 ? -120.5 : -112.5, 8, 8);
+  if (taped) { ctx.strokeStyle = TEAL; ctx.lineWidth = 3.4; stroke(ctx, [[1, -60], [61, -60]], 243, 1.4); }
+}
+// the broken tape, streaming from the runner's chest
+function streamers(ctx, x, y, s, dx, dy) {
+  ctx.strokeStyle = TEAL; ctx.lineWidth = 3.2 * s;
+  for (const m of [-1, 1]) stroke(ctx, [0, 1, 2, 3].map(i => [x + (dx * i * 13 - dy * m * i * 4) * s, y + (dy * i * 13 + dx * m * i * 4) * s]), 990 + m * 3, 5 * s);
+}
 function deskProps(ctx) {
   ctx.strokeStyle = INK; ctx.lineWidth = 3.2;
   stroke(ctx, [[-15, -23], [8, -23]], 201); stroke(ctx, [[-15, -23], [-19, -56]], 202);
@@ -426,8 +448,8 @@ function terrain(g, x) {
 
 // How far each drawing has come out of its line: 0 hidden, 1 out, a little over 1 as it springs.
 const spring = t => t <= 0 ? 0 : t > 0.9 ? 1 : 1 - Math.exp(-6.5 * t) * Math.cos(11 * t);
-const ALL_IN = { desk: 0, bar: 0, cricket: 0, sea: 0, hill: 0 };
-const popAt = t => ({ desk: spring(t - 0.35), bar: spring(t - 0.6), cricket: spring(t - 0.8), sea: ease((t - 0.7) / 0.9), hill: spring(t - 1.2) });
+const ALL_IN = { finish: 0, desk: 0, bar: 0, cricket: 0, sea: 0, hill: 0 };
+const popAt = t => ({ finish: spring(t - 0.35), desk: spring(t - 0.5), bar: spring(t - 0.65), cricket: spring(t - 0.8), sea: ease((t - 0.7) / 0.9), hill: spring(t - 1.2) });
 
 function scene(ctx, g, pop, frame) {
   const { s } = g;
@@ -458,6 +480,7 @@ function scene(ctx, g, pop, frame) {
     grow(g.xsit, g.ys + 1, 1, 1, () => { rockProp(ctx); if (frame && frame.seated) restingPack(ctx); });
     ctx.restore();
   }
+  if (g.finish) grow(g.finish, g.y1, pop.finish, 1, () => finishLine(ctx, !frame || frame.taped));
   grow(g.xdesk, g.y2, pop.desk, -1, () => deskProps(ctx));
   if (!(frame && frame.usingBar)) grow(g.xbar, g.y3, pop.bar, 1, () => drawBar(ctx, -13, STYLE, 4.1));
   const bowl = frame && frame.bowl; // stumps at the far end, the ball waiting at the bowler's mark
@@ -485,6 +508,8 @@ function water(ctx, g, t, k) {
 }
 
 /* ---------------- getting about ---------------- */
+// An easy, long stride for the race and for getting about.
+GAITS.race = { L: 150, beta: 0.24, h: 39.5, bob: -2.8, lean: 0.24, arm: [-1.25, 0.8, 1.4, 1.6], swing: [[-27, 17, 1.25], [-9, 24, 0.93], [15, 18, 0.12], [25, 9, -0.18]] };
 // A bounding sprint: short contact, long flight. Feet are still planted exactly.
 GAITS.sprint = { L: 200, beta: 0.18, h: 39, bob: -4, lean: 0.38, arm: [-1.4, 1.0, 1.5, 1.7], swing: [[-30, 20, 1.3], [-8, 28, 0.9], [18, 22, 0.1], [30, 10, -0.2]] };
 const leapPose = () => ({ hip: [0, -44], lean: 0.05, hn: [7, -97], hf: [-10, -52], en: [1, 0], ef: [-1, 0], fn: [5, -2, 0.9], ff: [-7, -10, 1.0] });
@@ -507,6 +532,12 @@ function poof(ctx, p) {
   ctx.restore();
 }
 // The opening: a short crouch where the figure stands, then a hop onto the nearest line.
+// no room to run: high knees on the spot
+function jogOnSpot(t) {
+  const c = Math.sin(t * 11), a = Math.max(0, c), b = Math.max(0, -c);
+  return { hip: [0, -42 - Math.abs(c) * 3], lean: 0.08, fn: [4 + a * 9, -a * 17, a * 0.4], ff: [-3 + b * 12, -b * 17, b * 0.4],
+    hn: [10 - c * 9, -56 + c * 5], hf: [8 + c * 9, -56 - c * 5], en: [-1, 0.35], ef: [-1, 0.35] };
+}
 const hopPose = () => ({ hip: [0, -40], lean: 0.12, hn: [17, -55], hf: [-13, -52], en: [-1, 0.6], ef: [-1, 0.6], fn: [9, -9, 0.4], ff: [-9, -13, 0.8] });
 function opening(t, from, to, s) {
   const wind = 0.3, leap = 0.6;
@@ -527,7 +558,7 @@ const LEDGE = [0, 1, 2, 2, 3, 4]; // which ledge each stop is on: name, Writing,
 const D = {};
 function reset(from) {
   Object.assign(D, { mode: from ? 'intro' : 'ledge', from, it: 0, k: 0, x: null, y: 0, vy: 0, face: 1, dist: 0, lane: null,
-    land: 0, act: 0, stop: 0, override: null, key: '', blend: 1, prev: null, last: null, lap: 1, puff: null, goal: '', gaitKind: 'run', scrolled: scrollY });
+    land: 0, act: 0, stop: 0, override: null, key: '', blend: 1, prev: null, last: null, lap: 1, puff: null, goal: '', gaitKind: 'run', tape: false, pace: 0, scrolled: scrollY });
 }
 const scale = () => D.free ? 0.7 * unit() : innerWidth >= 720 ? 0.95 * unit() : 0.78;
 function sizeGaps() {
@@ -638,8 +669,8 @@ function update(dt, g) {
     return Math.abs(tx - D.x) < 0.5;
   };
   const travel = (tx, goal) => {
-    if (D.goal !== goal) { D.goal = goal; D.gaitKind = !(D.free && D.gentle) && (Math.abs(tx - D.x) > 190 * s || D.k !== goalK) ? 'sprint' : 'run'; }
-    let kind = D.gaitKind, speed = kind === 'sprint' ? 920 * s : 290 * s;
+    if (D.goal !== goal) { D.goal = goal; D.gaitKind = !(D.free && D.gentle) && (Math.abs(tx - D.x) > 190 * s || D.k !== goalK) ? 'sprint' : Math.abs(tx - D.x) > 190 * s ? 'race' : 'run'; }
+    let kind = D.gaitKind, speed = kind === 'sprint' ? 920 * s : kind === 'race' ? 290 * s : 200 * s;
     if (D.k === 4 && goalK !== 4) { kind = 'sprint'; speed = 620 * s; } // leaving in a hurry
     else if (D.k === 4) { // on the mountain: hike up, jog down
       const rise = terrain(g, D.x + Math.sign(tx - D.x) * 4) - terrain(g, D.x);
@@ -674,14 +705,21 @@ function update(dt, g) {
       if (id === 'run' && g.home != null) { // the line beside the name
         const lo = g.home + 14, hi = g.tr + g.ext - 22 * s;
         if (hi - lo > 90) {
-          if (D.x >= hi - 0.5) { if (D.free && D.lap > 0) moveOn(); D.lap = -1; } // on a wide page, straight off the end to the next thing
-          if (D.x <= lo + 0.5) D.lap = 1;
-          step(D.lap > 0 ? hi : lo, (D.free ? 540 : 300) * s); face = D.face; key = 'sprint'; target = gait('sprint', D.dist / (GAITS.sprint.L * s));
+          if (D.lap > 0 && D.x >= hi - 0.5) { // finished: a cheer, then on a wide page off the end to the next thing, on others back to the start
+            D.act += dt;
+            if (D.act > (D.free ? 0.8 : 1.3)) { D.lap = -1; D.act = 0; D.pace = 0; D.tape = D.free; if (D.free) moveOn(); }
+          }
+          if (D.x <= lo + 0.5 && D.lap < 0) { D.lap = 1; D.pace = 0; }
+          if (g.finish && D.lap > 0 && D.x > g.finish) D.tape = true;
+          D.pace = Math.min(1, D.pace + dt / 0.9); // off the mark gently
+          step(D.lap > 0 ? hi : lo, lerp(90, 300, ease(D.pace)) * s); face = D.face; key = 'race'; target = gait('race', D.dist / (GAITS.race.L * s));
+          if (D.tape) { key = 'finish'; target = { ...target, lean: 0.12, hn: [15, -94], hf: [-11, -94], en: [1, 0], ef: [-1, 0] }; }
+          if (D.act > 0) { const hop = Math.abs(Math.sin(D.act * 6)) * 10; key = 'cheer'; target = { ...stretchPose(), hip: [0, -44 - hop], hn: [15, -97 - hop], hf: [-16, -96 - hop], fn: [6, -hop, 0.2], ff: [-6, -hop, 0.2] }; }
         } else if (Math.abs(D.x - g.home) > 0.5) travel(g.home, 'home');
-        else { // no room to run on a phone: wait there, with a stretch now and then
+        else { // no room to run on a phone: jog on the spot there, with a stretch now and then
           D.act += dt; D.goal = ''; key = 'idle'; face = D.face = -1;
           const c = D.act % 6;
-          target = mix(stand(), stretchPose(), ease((c - 3) / 0.4) - ease((c - 4.4) / 0.4));
+          target = mix(jogOnSpot(D.act), stretchPose(), ease((c - 4) / 0.3) - ease((c - 5.6) / 0.3));
         }
       } else if (id === 'run' || id === 'swim') { // laps for as long as the visitor stays
         const lo = g.tl + 62 * s, hi = g.tr - 44 * s;
@@ -717,7 +755,7 @@ function update(dt, g) {
     face = D.face = D.x < middle ? 1 : -1;
     key = down ? 'fall' : 'leap'; target = down ? fallPose() : leapPose();
     if (down && goalK === 3 && ty - y < 70 * s) extra.wet = true;
-    if (arrived) { D.mode = 'ledge'; D.k = goalK; D.lane = null; if (!goalK) D.lap = -1; D.land = goalK === 3 ? 0.05 : 0.15; D.goal = ''; }
+    if (arrived) { D.mode = 'ledge'; D.k = goalK; D.lane = null; D.tape = false; if (!goalK) { D.lap = -1; D.pace = 0; } D.land = goalK === 3 ? 0.05 : 0.15; D.goal = ''; }
   }
   if (D.puff) { D.puff.t += dt; if (D.puff.t > 0.32) D.puff = null; }
   return { x: D.x, y: D.y, s, face, pose: blendPose(D, key, target, dt), name: key, ...extra };
@@ -726,21 +764,26 @@ function update(dt, g) {
 const hits = $('#hits');
 function placeHits(g) {
   const s = g.s, mount = Math.max(g.xl, g.tl + g.W * 0.05);
-  const boxes = [ // desk, barbell, bat, water, mountain
+  const boxes = [ // desk, barbell, cricket, water, mountain, finish line
     [g.xdesk - 62 * s, g.y2 - 66 * s, 82 * s, 66 * s], [g.xbar - 42 * s, g.y3 - 34 * s, 84 * s, 34 * s],
-    [g.xbowl - 8 * s, g.y3 - 44 * s, g.xstump - g.xbowl + 20 * s, 44 * s], [g.tl, g.y4 - 14 * s, g.W, 38 * s], [mount, g.ys - 6, g.xb - mount, g.yg - g.ys + 6]];
+    [g.xbowl - 8 * s, g.y3 - 44 * s, g.xstump - g.xbowl + 20 * s, 44 * s], [g.tl, g.y4 - 14 * s, g.W, 38 * s], [mount, g.ys - 6, g.xb - mount, g.yg - g.ys + 6],
+    [(g.finish || 0) - 4 * s, g.y1 - 121 * s, 70 * s, 121 * s]];
+  hits.children[5].hidden = !g.finish;
   boxes.forEach(([x, y, w, h], i) => Object.assign(hits.children[i].style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }));
   hits.style.height = g.height + 'px';
-  [...hits.children].forEach((b, i) => b.classList.toggle('here', D.stop === i + 1));
+  [...hits.children].forEach((b, i) => b.classList.toggle('here', D.stop === (i + 1) % 6));
 }
 
 function render(dt) {
   makeRoom();
   const g = geometry(), ctx = clearStage(g), f = update(dt, g), pop = popAt(still() ? 9 : age), t = still() ? 0 : clock;
   f.usingBar = f.pose.barY != null;
+  f.taped = !D.tape && (D.k !== 0 || D.lap > 0); // no tape while the runner jogs back to the start
   scene(ctx, g, pop, f);
   if (!f.wet) water(ctx, g, t, pop.sea);
-  drawFigure(ctx, f.pose, f);
+  const gear = still() ? D.stop === 0 : D.k === 0 && !(D.mode === 'ledge' && D.x == null); // dressed for it on the top line
+  if (D.tape) streamers(ctx, f.x, f.y - 60 * f.s, f.s, D.mode === 'lane' ? 0 : -f.face, D.mode === 'lane' ? -1 : 0);
+  drawFigure(ctx, gear ? { ...f.pose, gear } : f.pose, f);
   if (f.wet) water(ctx, g, t, pop.sea);
   if (f.swimming) splashes(ctx, f.x, g.y4, g.s, f.face, f.phase, INK);
   if (D.puff) poof(ctx, D.puff);
@@ -817,6 +860,7 @@ function geometry() {
     mountain(g, tl - ext * 0.85, tl + W * 0.2, tl + W * 0.4, tl + W * 0.9, clamp(box('#mountain-space').height - 14 - 112 * s, 24, Math.min(150, W * 0.27)));
   }
   // cricket: stumps at the end of the line, the bowler's mark as far back as there is room for, up to a full run-up
+  g.finish = g.b1 - 72 * s > g.home + 100 ? g.b1 - 72 * s : null; // where the race on the top line ends, if there is room for one
   g.xstump = g.b1 - 14 * s;
   g.xbowl = Math.max(g.xbar + 60 * s, g.xstump - 510 * s);
   g.runup = clamp((g.xstump - g.xbowl) / s - 330, 24, 130);
@@ -826,7 +870,7 @@ function geometry() {
 function paintStill(k = 0) {
   seed = 0;
   const g = geometry(), ctx = clearStage(g);
-  scene(ctx, g, k ? { desk: k, bar: k, cricket: k, sea: k, hill: k } : ALL_IN, null);
+  scene(ctx, g, k ? { finish: k, desk: k, bar: k, cricket: k, sea: k, hill: k } : ALL_IN, null);
   water(ctx, g, 0, k);
 }
 // narrow windows: share any spare height between the gaps, so a tall screen is filled
@@ -902,7 +946,7 @@ switchBtn.addEventListener('click', flip);
 switchBtn.addEventListener('pointerenter', wave);
 floatBtn.addEventListener('click', () => { flip(); switchBtn.focus({ preventScroll: true }); });
 new IntersectionObserver(([e]) => floatBtn.classList.toggle('show', !e.isIntersecting)).observe(switchBtn);
-[...hits.children].forEach((b, i) => b.addEventListener('click', () => sendTo(i + 1)));
+[...hits.children].forEach((b, i) => b.addEventListener('click', () => sendTo((i + 1) % 6)));
 
 wideQuery.addEventListener('change', () => { rest = null; show(); });
 const pageWidth = () => document.documentElement.clientWidth;
