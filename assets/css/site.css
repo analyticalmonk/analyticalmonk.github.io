@@ -64,12 +64,12 @@ main > .posts li { margin: 8px 0; }
 main > .projects li { margin: 14px 0; }
 .links { margin-top: 16px; }
 
-/* the light and dark switch: quiet, and hidden without scripts, which it needs */
+/* the light and dark switch, hidden without scripts, which it needs */
 .theme { display: none; }
 :root[data-theme] .theme { display: inline-flex; flex: none; align-items: center; justify-content: center; align-self: center; width: 24px; height: 24px; margin: 0 -4px; padding: 0;
-  background: transparent; border: 0; border-radius: 6px; color: var(--muted); cursor: pointer; }
-:root[data-theme] .theme:hover { color: var(--text); background: var(--hover); }
-.theme svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  background: transparent; border: 0; border-radius: 6px; color: var(--text); cursor: pointer; }
+:root[data-theme] .theme:hover { background: var(--hover); }
+.theme svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .theme .sun, :root[data-theme="dark"] .theme .moon { display: none; }
 :root[data-theme="dark"] .theme .sun { display: block; }
 
@@ -132,6 +132,8 @@ main > .projects li { margin: 14px 0; }
 .awake #switch canvas { visibility: hidden; }
 #switch span, #float { color: var(--text); background: var(--bg); border: 1.5px solid var(--text); border-radius: 14px 5px 12px 6px / 6px 12px 5px 14px; font-size: 14px; line-height: 1.3; }
 #switch span { padding: 3px 10px 4px; margin-bottom: 7px; min-width: 8.7em; text-align: center; white-space: nowrap; }
+#controls { display: flex; align-items: flex-end; gap: 8px; position: relative; }
+#page .theme { align-self: flex-end; width: 28px; height: 27px; margin: 0 0 7px; color: var(--text); border: 1.5px solid var(--text); border-radius: 12px 5px 14px 6px / 6px 14px 5px 12px; } /* beside "make it move", and drawn like it */
 #switch:hover span, #float:hover { background: var(--hover); }
 #float { position: fixed; left: 8px; bottom: 8px; z-index: 40; padding: 8px 12px; font-family: inherit; cursor: pointer; }
 .awake #float.show { display: block; }
@@ -216,8 +218,8 @@ main > .projects li { margin: 14px 0; }
   .drawn #namerow { gap: 6px; margin-right: -44px; }
   .drawn #page h1 { font-size: 24px; }
   .drawn #switch { gap: 2px; }
-  #page .links { position: relative; gap: 6px 14px; }
-  #page .links .theme { position: absolute; right: -36px; top: 0; margin: 0; } /* the row is full: it sits in the margin */
+  #page .links { gap: 6px 14px; }
+  .drawn #page .theme { position: absolute; left: 74px; bottom: 36px; margin: 0; } /* the row is full: it sits above the button */
   #switch span { font-size: 12.5px; padding: 2px 5px 3px; min-width: 8.15em; }
 }
 @media (max-width: 385px) { .drawn #page h1 { font-size: 20px; } } /* keeps the name on one line */

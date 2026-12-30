@@ -130,9 +130,8 @@ function drawSide(ctx, p, st, w) {
   ctx.beginPath(); ctx.moveTo(head[0] - 8, head[1] - 6);
   ctx.quadraticCurveTo(head[0] - 3 + noise(52), head[1] - 16 + noise(53), head[0] + 7, head[1] - 8); ctx.stroke();
   circle(ctx, head[0] + 4.6, head[1] - 1.5, 1.7, INK);
-  if (p.gear) { // headband, its ends flying behind
-    ctx.strokeStyle = st.shirt; ctx.lineWidth = 3.6;
-    stroke(ctx, [[head[0] - 9.5, head[1] - 3], [head[0] + 9, head[1] - 5.5]], 55, 0.2);
+  if (p.gear || p.lamp) { ctx.strokeStyle = st.shirt; ctx.lineWidth = 3.6; stroke(ctx, [[head[0] - 9.5, head[1] - 3], [head[0] + 9, head[1] - 5.5]], 55, 0.2); } // headband
+  if (p.gear) { // its ends flying behind
     ctx.lineWidth = 2.6;
     stroke(ctx, [[head[0] - 10, head[1] - 3], [head[0] - 17, head[1] - 5], [head[0] - 24, head[1] - 2]], 56, 2.4);
     stroke(ctx, [[head[0] - 10, head[1] - 3], [head[0] - 16, head[1]], [head[0] - 21, head[1] + 4]], 57, 2.4);
@@ -449,11 +448,14 @@ function restingPack(ctx) {
 }
 /* ---------------- the lights, for dark mode ---------------- */
 const lamplight = a => `rgba(255,214,135,${a})`;
-// a lamp on the runner's headband and its soft beam, in figure space. on: 0 to 1; reach: how far ahead it falls
-function headlamp(ctx, head, { on, reach }) {
+// a lamp on the headband and its soft beam, in figure space. on: 0 to 1; reach: how far ahead it falls; ground: its height ahead
+function headlamp(ctx, head, { on, reach, ground = flat }) {
   const x = head[0] + 9, y = head[1] - 4.5;
   ctx.save();
-  ctx.beginPath(); ctx.rect(x - 20, y - 40, 200, 40 - y); ctx.clip(); // the light stops at the ground
+  ctx.beginPath(); ctx.moveTo(x - 20, y - 120); ctx.lineTo(x - 20, ground(x - 20)); // the light stops at the ground
+  for (let i = 0; i <= 20; i++) ctx.lineTo(x + i * 9, ground(x + i * 9));
+  ctx.lineTo(x + 180, y - 120); ctx.closePath(); ctx.clip();
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(ground(70) - ground(0), 70)); ctx.translate(-x, -y); // and follows the slope
   for (let i = 0; reach && i < 4; i++) { // narrower and narrower cones on top of each other, so the edges stay soft
     const far = (128 - i * 10) * reach, near = (34 + i * 11) * reach;
     const beam = ctx.createLinearGradient(x, y, x + far, y + 55);
@@ -461,6 +463,7 @@ function headlamp(ctx, head, { on, reach }) {
     ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(x, y - 1.5);
     ctx.lineTo(x + far, y + 30 + i * 4); ctx.lineTo(x + far * 0.92, 2); ctx.lineTo(x + near, 2); ctx.closePath(); ctx.fill();
   }
+  ctx.restore();
   const halo = ctx.createRadialGradient(x, y, 0, x, y, 11);
   halo.addColorStop(0, lamplight(0.7 * on)); halo.addColorStop(1, lamplight(0));
   ctx.fillStyle = halo; ctx.fillRect(x - 11, y - 11, 22, 22);
@@ -490,6 +493,29 @@ function deskGlow(ctx, g, on) {
   });
 }
 
+// a floodlight behind the middle of the pitch, in figure space. on: how bright its lamps are; high: how tall its pole is
+function floodlight(ctx, on, high) {
+  ctx.strokeStyle = INK; ctx.lineWidth = 3; stroke(ctx, [[0, 0], [0, -high]], 250, 0.5);
+  ctx.lineWidth = 2.2; shape(ctx, [[-19, -high - 19], [19, -high - 19], [19, -high], [-19, -high]], PAPER, INK, 251, 0.3);
+  ctx.save(); ctx.globalAlpha = on; ctx.fillStyle = '#ffe6ab';
+  for (let i = 0; i < 8; i++) { ctx.beginPath(); ctx.arc(-13.5 + (i % 4) * 9, -high - (i < 4 ? 14 : 5), 2.8, 0, TAU); ctx.fill(); }
+  ctx.restore();
+}
+// its light over the pitch and the bowler, drawn after them; half: half the length of the pitch
+function floodGlow(ctx, g, on, high) {
+  const half = (g.xstump - g.xbowl) / 2 / g.s;
+  inFigureSpace(ctx, (g.xbowl + g.xstump) / 2, g.y3, g.s, 1, () => {
+    for (let i = 0; i < 4; i++) { // narrower and narrower on top of each other, so the edges stay soft
+      const cone = ctx.createLinearGradient(0, -high, 0, 0), w = half * (1.08 - i * 0.16);
+      cone.addColorStop(0, lamplight(0.12 * on)); cone.addColorStop(1, lamplight(0.02 * on));
+      ctx.fillStyle = cone; ctx.beginPath(); ctx.moveTo(-17, -high); ctx.lineTo(17, -high); ctx.lineTo(w, 0); ctx.lineTo(-w, 0); ctx.closePath(); ctx.fill();
+    }
+    const halo = ctx.createRadialGradient(0, -high - 9, 0, 0, -high - 9, 36);
+    halo.addColorStop(0, lamplight(0.3 * on)); halo.addColorStop(1, lamplight(0));
+    ctx.fillStyle = halo; ctx.fillRect(-36, -high - 45, 72, 72);
+  });
+}
+
 /* ---------------- the page's ledges, mountain and water ---------------- */
 const stage = $('#stage');
 
@@ -501,7 +527,7 @@ function terrain(g, x) {
 
 // How far each drawing has come out of its line: 0 hidden, 1 out, a little over 1 as it springs.
 const spring = t => t <= 0 ? 0 : t > 0.9 ? 1 : 1 - Math.exp(-6.5 * t) * Math.cos(11 * t);
-let desklight = 0; // how bright the desk lamp is
+let desklight = 0, pitchlight = 0; // how bright the desk lamp and the floodlight are
 const ALL_IN = { finish: 0, desk: 0, bar: 0, cricket: 0, sea: 0, hill: 0 };
 const popAt = t => ({ finish: spring(t - 0.35), desk: spring(t - 0.5), bar: spring(t - 0.65), cricket: spring(t - 0.8), sea: ease((t - 0.7) / 0.9), hill: spring(t - 1.2) });
 
@@ -537,6 +563,7 @@ function scene(ctx, g, pop, frame) {
   if (g.finish) grow(g.finish, g.y1, pop.finish, 1, () => finishLine(ctx, !frame || frame.taped));
   grow(g.xdesk, g.y2, pop.desk, -1, () => { deskProps(ctx); if (dark) deskLamp(ctx, frame ? desklight : 0); });
   if (!(frame && frame.usingBar)) grow(g.xbar, g.y3, pop.bar, 1, () => drawBar(ctx, -13, STYLE, 4.1));
+  if (dark) grow((g.xbowl + g.xstump) / 2, g.y3, pop.cricket, 1, () => floodlight(ctx, frame ? pitchlight : 0, g.pole));
   const bowl = frame && frame.bowl; // stumps at the far end, the ball waiting at the bowler's mark
   grow(g.xstump, g.y3, pop.cricket, 1, () => drawStumps(ctx, STYLE, bowl ? bowl.hit : -1));
   if (bowl) { if (bowl.ball) drawBall(ctx, g.xbowl + bowl.ball[0] * s, g.y3 + bowl.ball[1] * s, s, STYLE); }
@@ -832,20 +859,23 @@ function render(dt) {
   makeRoom();
   const g = geometry(), ctx = clearStage(g), f = update(dt, g), pop = popAt(still() ? 9 : age), t = still() ? 0 : clock;
   f.usingBar = f.pose.barY != null;
-  // the lights come on as the figure wakes; the desk lamp brightens when it sits down to work
-  const lit = still() ? 1 : ease((age - 0.3) / 0.6), bright = f.name === 'desk' ? 1 : 0.3;
-  desklight = still() ? bright : lerp(desklight, bright, Math.min(1, dt * 5));
+  // the lights come on as the figure wakes; the desk lamp and the floodlight brighten when they are needed
+  const lit = still() ? 1 : ease((age - 0.3) / 0.6), towards = (now, on) => lerp(now, on ? 1 : 0.3, still() ? 1 : Math.min(1, dt * 5));
+  desklight = towards(desklight, f.name === 'desk'); pitchlight = towards(pitchlight, !!f.bowl);
   f.taped = !D.tape && (D.k !== 0 || D.lap > 0); // no tape while the runner jogs back to the start
   scene(ctx, g, pop, f);
   if (!f.wet) water(ctx, g, t, pop.sea);
   const gear = still() ? D.stop === 0 : D.k === 0 && !(D.mode === 'ledge' && D.x == null); // dressed for it on the top line
   if (D.tape) streamers(ctx, f.x, f.y - 60 * f.s, f.s, D.mode === 'lane' ? 0 : -f.face, D.mode === 'lane' ? -1 : 0);
   // no beam in the side margins, where it would fall across the text; a short one beside the button, where it faces the name
-  const lamp = dark && lit && { on: lit, reach: D.mode === 'lane' ? 0 : f.name === 'idle' || f.name === 'intro' ? 0.45 : 1 };
-  drawFigure(ctx, gear ? { ...f.pose, gear, lamp } : f.pose, f);
+  // on the mountain it lights the slope ahead, and dims to a glow for the coffee
+  const trek = still() ? D.stop === 5 : D.k === 4;
+  const lamp = dark && lit && (gear || trek) && { on: lit, reach: D.mode === 'lane' ? 0 : f.seated ? (still() ? 0 : 1 - ease(D.act / 0.6)) : f.name === 'idle' || f.name === 'intro' ? 0.45 : 1,
+    ground: trek ? lx => (terrain(g, f.x + f.face * lx * f.s) - f.y) / f.s : flat };
+  drawFigure(ctx, { ...f.pose, gear, lamp }, f);
   if (f.wet) water(ctx, g, t, pop.sea);
   if (f.swimming) splashes(ctx, f.x, g.y4, g.s, f.face, f.phase, INK);
-  if (dark) deskGlow(ctx, g, desklight * lit * clamp(pop.desk, 0, 1));
+  if (dark) { deskGlow(ctx, g, desklight * lit * clamp(pop.desk, 0, 1)); floodGlow(ctx, g, pitchlight * lit * clamp(pop.cricket, 0, 1), g.pole); }
   if (D.puff) poof(ctx, D.puff);
   placeHits(g);
 }
@@ -922,6 +952,7 @@ function geometry() {
   // cricket: stumps at the end of the line, the bowler's mark as far back as there is room for, up to a full run-up
   g.finish = g.b1 - 72 * s > g.home + 100 ? g.b1 - 72 * s : null; // where the race on the top line ends, if there is room for one
   g.xstump = g.b1 - 14 * s;
+  g.pole = wide() ? 108 : 86; // the floodlight stays clear of the text above it
   g.xbowl = Math.max(g.xbar + 60 * s, g.xstump - 510 * s);
   g.runup = clamp((g.xstump - g.xbowl) / s - 330, 24, 130);
   return g;
