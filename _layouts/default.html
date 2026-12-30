@@ -18,6 +18,7 @@
     apply();
     device.addEventListener('change', function () { apply(); });
     document.addEventListener('DOMContentLoaded', function () { apply(); });
+    addEventListener('storage', function () { apply(); }); // switched in another tab
     addEventListener('pageshow', function () { apply(); }); // a page brought back by the Back button may be out of date
     document.addEventListener('click', function (e) {
       if (!e.target.closest('.theme')) return;

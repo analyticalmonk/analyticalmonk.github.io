@@ -4,6 +4,8 @@
   <script>
     /* Threads are matched by URL, so this must stay the post's canonical address. */
     window.disqus_config = function () { this.page.url = {{ page.url | absolute_url | jsonify }}; this.page.title = {{ page.title | jsonify }}; };
+    /* Disqus picks light or dark only when it loads. */
+    document.addEventListener('themechange', function () { if (window.DISQUS) DISQUS.reset({ reload: true }); });
   </script>
   <script async src="https://{{ site.disqus }}.disqus.com/embed.js" data-timestamp="{{ site.time | date: '%s' }}"></script>
 </section>

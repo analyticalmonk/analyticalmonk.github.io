@@ -1,5 +1,5 @@
 /* Colours. A script in the page head sets data-theme to the visitor's choice, or else their device's.
-   Without scripts the device decides, so the two dark blocks must stay the same. */
+   Without scripts the device decides, so the two dark blocks must stay the same. Printing always uses the light colours. */
 :root {
   --bg: #fff; --text: #171717; --ink: #161616; --link: #0b46c4; --muted: #666; --quote: #444; --rule: #ccc;
   --code-bg: #f3f3f3; --pre-bg: #f6f6f6; --hover: #efefef; --label: #333;
@@ -7,15 +7,17 @@
   --far: #5b5f66; --plate: #2c2f36; --bat: #c9c9c9; --rock: #d9d6d0; --steam: #555; --water: rgba(255,255,255,.6); /* the drawings */
   --image-bg: transparent; --day: block; --night: none; /* which header figure shows */
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #15171b; --text: #e6e3dc; --ink: #d8d5cd; --link: #93b8ff; --muted: #9da2ab; --quote: #c2bfb8; --rule: #3b3f47;
-  --code-bg: #262a31; --pre-bg: #1e2127; --hover: #272b32; --label: #d3d0c9;
-  --code-comment: #959ba5; --code-string: #74ccd5; --code-number: #efab6e;
-  --far: #7f858f; --plate: #464c58; --bat: #6b707a; --rock: #3c3d42; --steam: #b6b9bd; --water: rgba(21,23,27,.6);
-  --image-bg: #fff; --day: none; --night: block;
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #15171b; --text: #e6e3dc; --ink: #d8d5cd; --link: #93b8ff; --muted: #9da2ab; --quote: #c2bfb8; --rule: #3b3f47;
+    --code-bg: #262a31; --pre-bg: #1e2127; --hover: #272b32; --label: #d3d0c9;
+    --code-comment: #959ba5; --code-string: #74ccd5; --code-number: #efab6e;
+    --far: #7f858f; --plate: #464c58; --bat: #6b707a; --rock: #3c3d42; --steam: #b6b9bd; --water: rgba(21,23,27,.6);
+    --image-bg: #fff; --day: none; --night: block;
+  }
 }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
     --bg: #15171b; --text: #e6e3dc; --ink: #d8d5cd; --link: #93b8ff; --muted: #9da2ab; --quote: #c2bfb8; --rule: #3b3f47;
@@ -97,6 +99,7 @@ main > .projects li { margin: 14px 0; }
 .prose pre { background: var(--pre-bg); padding: .9em 1.1em; border-radius: 6px; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; }
 .comments { margin-top: 44px; }
+#disqus_thread { color-scheme: light; } /* or browsers put a white box behind the comments in dark mode, and their text is light */
 @media (max-width: 479px) {
   .site-head nav { grid-area: 3 / 1 / 4 / -1; justify-self: start; padding: 8px 0 0; }
   .site-head .ink-line { grid-row: 2; }
