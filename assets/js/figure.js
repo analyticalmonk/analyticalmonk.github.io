@@ -582,6 +582,9 @@ function pickStop(plan) {
   while (c > 0 && scrollY < plan.from[c] - 3) c--;
   return c;
 }
+// the figure's own round on a wide page, in the order it passes things: across the top, then down the right side
+const ROUND = [0, 3, 2, 1, 4, 5];
+function moveOn() { D.want = ROUND[(ROUND.indexOf(D.want) + 1) % 6]; D.idle = 0; D.gentle = true; }
 function sendTo(i) {
   if (D.free) { D.want = i; D.idle = -8; D.gentle = false; return; }
   if (!D.plan) return;
@@ -671,9 +674,9 @@ function update(dt, g) {
       if (id === 'run' && g.home != null) { // the line beside the name
         const lo = g.home + 14, hi = g.tr + g.ext - 22 * s;
         if (hi - lo > 90) {
-          if (D.x >= hi - 0.5) D.lap = -1;
+          if (D.x >= hi - 0.5) { if (D.free && D.lap > 0) moveOn(); D.lap = -1; } // on a wide page, straight off the end to the next thing
           if (D.x <= lo + 0.5) D.lap = 1;
-          step(D.lap > 0 ? hi : lo, 165 * s); face = D.face; key = 'run'; target = gait('run', D.dist / (GAITS.run.L * s));
+          step(D.lap > 0 ? hi : lo, (D.free ? 540 : 300) * s); face = D.face; key = 'sprint'; target = gait('sprint', D.dist / (GAITS.sprint.L * s));
         } else if (Math.abs(D.x - g.home) > 0.5) travel(g.home, 'home');
         else { // no room to run on a phone: wait there, with a stretch now and then
           D.act += dt; D.goal = ''; key = 'idle'; face = D.face = -1;
@@ -714,7 +717,7 @@ function update(dt, g) {
     face = D.face = D.x < middle ? 1 : -1;
     key = down ? 'fall' : 'leap'; target = down ? fallPose() : leapPose();
     if (down && goalK === 3 && ty - y < 70 * s) extra.wet = true;
-    if (arrived) { D.mode = 'ledge'; D.k = goalK; D.lane = null; D.land = goalK === 3 ? 0.05 : 0.15; D.goal = ''; }
+    if (arrived) { D.mode = 'ledge'; D.k = goalK; D.lane = null; if (!goalK) D.lap = -1; D.land = goalK === 3 ? 0.05 : 0.15; D.goal = ''; }
   }
   if (D.puff) { D.puff.t += dt; if (D.puff.t > 0.32) D.puff = null; }
   return { x: D.x, y: D.y, s, face, pose: blendPose(D, key, target, dt), name: key, ...extra };
@@ -863,7 +866,7 @@ function show(changed) {
   if (!wide() && !rest) measureRest();
   if (!changed) body.add('measure'); // on load the page opens at once, so the browser can find its place again
   body.toggle('awake', awake); body.toggle('plain', !awake);
-  switchText.textContent = awake ? 'make it stop' : 'make it move';
+  switchText.textContent = awake ? 'back to basics' : 'make it move';
   document.documentElement.style.setProperty('--tail', '0px');
   D.free = wide();
   sizeGaps();
@@ -884,7 +887,7 @@ function frame(dt) {
   clock += dt; age += dt;
   seed = still() ? 1 : Math.floor(clock * 7);
   // the figure goes from one thing to the next by itself; a click holds it there a while longer
-  if (D.free && !still()) { D.idle += dt; if (D.idle > (D.want ? 10 : 6)) { D.idle = 0; D.want = (D.want + 1) % 6; D.gentle = true; } }
+  if (D.free && !still()) { D.idle += dt; if (D.want && D.idle > 10) moveOn(); }
   render(dt);
 }
 function tick(ts) {

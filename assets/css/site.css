@@ -166,7 +166,7 @@ main > .projects li { margin: 14px 0; }
   .drawn #page h1 { font-size: 24px; }
   .drawn #switch { gap: 2px; }
   #page .links { gap: 6px 14px; }
-  #switch span { font-size: 12.5px; padding: 2px 6px 3px; min-width: 7.2em; }
+  #switch span { font-size: 12.5px; padding: 2px 6px 3px; min-width: 8.4em; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; } }
