@@ -109,6 +109,8 @@ main > .projects li { margin: 14px 0; }
 #hits button:nth-child(3)::after, #hits button:nth-child(5)::after, .narrow #hits button:nth-child(4)::after { left: 45%; bottom: 8px; }
 
 .bio span { display: block; } /* starts on a new line */
+.bio .inline { display: inline; }
+.narrow.plain .bio .inline { display: none; }
 .drawn .bio p { margin-bottom: .85em; }
 .drawn .bio p:last-child { margin-bottom: 0; }
 
