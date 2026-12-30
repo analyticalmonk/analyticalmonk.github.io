@@ -3,6 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* Light or dark, set before anything is painted: the visitor's choice if they have made one, or else their device's. */
+  (function () {
+    var root = document.documentElement, device = matchMedia('(prefers-color-scheme: dark)'), meta = document.querySelector('meta[name="color-scheme"]');
+    function chosen() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+    function apply(next) {
+      var was = root.dataset.theme, theme = next || chosen() || (device.matches ? 'dark' : 'light'), button = document.querySelector('.theme');
+      root.dataset.theme = meta.content = theme;
+      if (button) button.setAttribute('aria-pressed', theme === 'dark');
+      if (was && was !== theme) document.dispatchEvent(new Event('themechange')); // the drawings listen for this
+    }
+    apply();
+    device.addEventListener('change', function () { apply(); });
+    document.addEventListener('DOMContentLoaded', function () { apply(); });
+    addEventListener('pageshow', function () { apply(); }); // a page brought back by the Back button may be out of date
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.theme')) return;
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', next); } catch (err) { /* storage can be blocked */ }
+      apply(next);
+    });
+  })();
+</script>
 <title>{% if page.title and page.title != site.title %}{{ page.title | strip_html }} | {% endif %}{{ site.title }}</title>
 {% seo title=false %}
 {% feed_meta %}
@@ -19,11 +43,12 @@
 <div class="column">
   <header class="site-head">
     <a class="name" href="/">Akash Tandon</a>
-    <a class="figure" href="/" aria-hidden="true" tabindex="-1"><img src="/assets/icons/figure.svg" alt="" width="26" height="54"></a>
+    <a class="figure" href="/" aria-hidden="true" tabindex="-1"><img class="day" src="/assets/icons/figure.svg" alt="" width="26" height="54"><img class="night" src="/assets/icons/figure-dark.svg" alt="" width="26" height="54"></a>
     <nav aria-label="Main">
       <a href="/blog/">Blog</a>
       <a href="/projects/">Tinkering</a>
       <a href="/about/">About</a>
+      {% include theme-switch.html %}
     </nav>
     {% include ink-line.html %}
   </header>
