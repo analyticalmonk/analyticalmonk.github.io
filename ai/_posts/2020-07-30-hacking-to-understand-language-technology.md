@@ -14,7 +14,7 @@ In early June 2020, I decided to learn about the current state of NLP and corres
 
 This article provides a higher-level overview of the projects and underlying motivations. You may decide to pursue or replicate this path. I may decide to write about individual pieces. For now, I present a summary of my experience and learnings.
 
-*Sidenote: From a knowledge perspective, I was already comfortable with [machine learning](https://en.wikipedia.org/wiki/Machine_learning), [neural networks](neuralnetworksanddeeplearning.com/), the [PyData](https://pydata.org/) stack and [cloud computing](https://medium.com/hackernoon/a-tale-of-cloud-containers-and-kubernetes-b6fb18edcfcd). Keep that in mind if you plan on replicating this approach.*
+*Sidenote: From a knowledge perspective, I was already comfortable with [machine learning](https://en.wikipedia.org/wiki/Machine_learning), [neural networks](https://neuralnetworksanddeeplearning.com/), the [PyData](https://pydata.org/) stack and [cloud computing](https://medium.com/hackernoon/a-tale-of-cloud-containers-and-kubernetes-b6fb18edcfcd). Keep that in mind if you plan on replicating this approach.*
 
 ## Getting started
 
@@ -97,7 +97,7 @@ Most of the functionalities implemented in this are available as managed service
 
 ### Customer service chatbot
 
-Having worked with open source tools, I wanted to try out a managed service. Options are provided by the likes of GCP, AWS, Azure and IBM. I chose to go with Google's [Dialogflow](dialogflow.cloud.google.com/).
+Having worked with open source tools, I wanted to try out a managed service. Options are provided by the likes of GCP, AWS, Azure and IBM. I chose to go with Google's [Dialogflow](https://dialogflow.cloud.google.com/).
 
 Once you are familiar with fundamentals such as intents and actions, it is straightforward to build a bot. The pretrained bots are a convenient feature but importing them was not a smooth experience. The one-bot-per-project feature and the lag it took for it to show up confused me for a few minutes.
 
