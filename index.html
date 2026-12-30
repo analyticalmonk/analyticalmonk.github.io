@@ -16,7 +16,10 @@ body_class: home
   <header id="intro">
     <div id="namerow">
       <h1>Akash Tandon</h1>
-      <button id="switch" type="button"><span>make it move</span><canvas aria-hidden="true"></canvas></button>
+      <div id="controls">
+        {% include theme-switch.html %}
+        <button id="switch" type="button"><span>make it move</span><canvas aria-hidden="true"></canvas></button>
+      </div>
     </div>
     <div class="bio">
       <p>I think a lot about a lot of things and try not to think at all at times. <span class="extra">I write mostly about shipping AI in production, startup lessons, observations as a millennial and occasionally fiction.</span></p>

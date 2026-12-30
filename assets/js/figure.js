@@ -2,7 +2,7 @@
 'use strict';
 
 /* ---------------- basics ---------------- */
-const INK = '#161616', TEAL = '#4FB1BA', TAU = Math.PI * 2;
+const TEAL = '#4FB1BA', TAU = Math.PI * 2;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
@@ -11,6 +11,17 @@ const rnd = i => frac(Math.sin(i * 91.7 + 13.1) * 43758.5453);
 const $ = sel => document.querySelector(sel);
 const stillQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const still = () => stillQuery.matches;
+
+// the colours come from the stylesheet, so the drawings are light or dark with the page
+let dark, INK, PAPER, ROCK, STEAM, WATER;
+const STYLE = { shirt: TEAL, shirtFar: '#347f89' };
+function recolour() {
+  const root = document.documentElement, css = getComputedStyle(root), of = name => css.getPropertyValue(name).trim();
+  dark = root.dataset.theme === 'dark';
+  INK = of('--ink'); PAPER = of('--bg'); ROCK = of('--rock'); STEAM = of('--steam'); WATER = of('--water');
+  Object.assign(STYLE, { ink: INK, far: of('--far'), skin: PAPER, pack: PAPER, mug: PAPER, plate: of('--plate'), bat: of('--bat'), ball: INK });
+}
+recolour();
 
 let seed = 0; // changes about 7 times a second: the hand-drawn wobble
 const noise = i => frac(Math.sin(i * 127.1 + seed * 311.7) * 43758.5453) * 2 - 1;
@@ -81,8 +92,6 @@ function ik(root, target, a, b, pole) {
   return dot(j1) > dot(j2) ? j1 : j2;
 }
 
-const STYLE = { ink: INK, far: '#5b5f66', shirt: TEAL, shirtFar: '#347f89', skin: '#fff', pack: '#fff', plate: '#2c2f36', mug: '#fff', bat: '#c9c9c9', ball: INK };
-
 function drawArm(ctx, root, hand, pole, color, st, w, id, sleeve = 0.45) {
   const el = ik(root, hand, 15, 15, pole);
   ctx.strokeStyle = color; ctx.lineWidth = w;
@@ -113,7 +122,7 @@ function drawSide(ctx, p, st, w) {
   }
   ctx.lineWidth = w * 0.75;
   shape(ctx, [at(-2, -5.5), at(14, -5), at(29, -6.5), at(33, 0), at(29, 6.5), at(14, 5), at(-2, 5.5)], st.shirt, st.ink, 41, 0.5);
-  if (p.gear) { ctx.lineWidth = 1.6; shape(ctx, [at(6, -4), at(6, 5), at(17, 5.5), at(17, -4)], '#fff', st.ink, 45, 0.2); } // race bib
+  if (p.gear) { ctx.lineWidth = 1.6; shape(ctx, [at(6, -4), at(6, 5), at(17, 5.5), at(17, -4)], PAPER, st.ink, 45, 0.2); } // race bib
 
   ctx.lineWidth = w * 0.8;
   circle(ctx, head[0], head[1], 10, st.skin, st.ink, 51, 0.45);
@@ -121,9 +130,8 @@ function drawSide(ctx, p, st, w) {
   ctx.beginPath(); ctx.moveTo(head[0] - 8, head[1] - 6);
   ctx.quadraticCurveTo(head[0] - 3 + noise(52), head[1] - 16 + noise(53), head[0] + 7, head[1] - 8); ctx.stroke();
   circle(ctx, head[0] + 4.6, head[1] - 1.5, 1.7, INK);
-  if (p.gear) { // headband, its ends flying behind
-    ctx.strokeStyle = st.shirt; ctx.lineWidth = 3.6;
-    stroke(ctx, [[head[0] - 9.5, head[1] - 3], [head[0] + 9, head[1] - 5.5]], 55, 0.2);
+  if (p.gear || p.lamp) { ctx.strokeStyle = st.shirt; ctx.lineWidth = 3.6; stroke(ctx, [[head[0] - 9.5, head[1] - 3], [head[0] + 9, head[1] - 5.5]], 55, 0.2); } // headband
+  if (p.gear) { // its ends flying behind
     ctx.lineWidth = 2.6;
     stroke(ctx, [[head[0] - 10, head[1] - 3], [head[0] - 17, head[1] - 5], [head[0] - 24, head[1] - 2]], 56, 2.4);
     stroke(ctx, [[head[0] - 10, head[1] - 3], [head[0] - 16, head[1]], [head[0] - 21, head[1] + 4]], 57, 2.4);
@@ -139,6 +147,7 @@ function drawSide(ctx, p, st, w) {
     stroke(ctx, [p.pole, [p.hn[0] + gx / g * 6, p.hn[1] + gy / g * 6]], 71, 0.4);
   }
   drawArm(ctx, sh, p.hn, p.en, st.ink, st, w, 81);
+  if (p.lamp) headlamp(ctx, head, p.lamp);
   if (p.ball) circle(ctx, p.hn[0], p.hn[1], 4, st.ball);
   if (p.mug) {
     const [mx, my] = p.hn;
@@ -146,7 +155,7 @@ function drawSide(ctx, p, st, w) {
     ctx.strokeStyle = st.ink; ctx.beginPath(); ctx.arc(mx + 10, my - 2, 3.4, -1.4, 1.4); ctx.stroke();
     shape(ctx, [[mx, my - 8], [mx + 10, my - 8], [mx + 9, my + 3], [mx + 1, my + 3]], st.mug, st.ink, 91, 0.3);
     if (p.steam > 0.05) {
-      ctx.save(); ctx.globalAlpha *= p.steam * 0.75; ctx.strokeStyle = '#555'; ctx.lineWidth = 1.5;
+      ctx.save(); ctx.globalAlpha *= p.steam * 0.75; ctx.strokeStyle = STEAM; ctx.lineWidth = 1.5;
       for (let i = 0; i < 2; i++) {
         ctx.beginPath();
         for (let k = 0; k <= 10; k++) {
@@ -407,7 +416,7 @@ function inFigureSpace(ctx, x, y, s, face, fn) {
 function finishLine(ctx, taped) {
   ctx.strokeStyle = INK; ctx.lineWidth = 3.4;
   for (const x of [0, 62]) stroke(ctx, [[x, 0], [x, -120]], 240 + x, 0.7);
-  ctx.lineWidth = 2; shape(ctx, [[-2, -121], [64, -121], [64, -104], [-2, -104]], '#fff', INK, 242, 0.3);
+  ctx.lineWidth = 2; shape(ctx, [[-2, -121], [64, -121], [64, -104], [-2, -104]], PAPER, INK, 242, 0.3);
   ctx.fillStyle = INK;
   for (let i = 0; i < 16; i++) if ((i + (i >> 3)) % 2) ctx.fillRect(-1 + (i & 7) * 8, i < 8 ? -120.5 : -112.5, 8, 8);
   if (taped) { ctx.strokeStyle = TEAL; ctx.lineWidth = 3.4; stroke(ctx, [[1, -60], [61, -60]], 243, 1.4); }
@@ -428,7 +437,7 @@ function deskProps(ctx) {
 }
 function rockProp(ctx) {
   ctx.lineWidth = 3;
-  shape(ctx, [[-23, 0], [-18, -14], [-6, -20], [7, -17], [12, -7], [14, 0]], '#d9d6d0', INK, 220, 0.8);
+  shape(ctx, [[-23, 0], [-18, -14], [-6, -20], [7, -17], [12, -7], [14, 0]], ROCK, INK, 220, 0.8);
 }
 function restingPack(ctx) {
   const st = STYLE;
@@ -437,6 +446,76 @@ function restingPack(ctx) {
   shape(ctx, [[-43, 0], [-44, -15], [-38, -21], [-31, -18], [-29, 0]], st.pack, st.ink, 231, 0.6);
   ctx.lineWidth = 2; stroke(ctx, [[-42, -9], [-31, -9]], 232, 0.4);
 }
+/* ---------------- the lights, for dark mode ---------------- */
+const lamplight = a => `rgba(255,214,135,${a})`;
+// a lamp on the headband and its soft beam, in figure space. on: 0 to 1; reach: how far ahead it falls; ground: its height ahead
+function headlamp(ctx, head, { on, reach, ground = flat }) {
+  const x = head[0] + 9, y = head[1] - 4.5;
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(x - 20, y - 120); ctx.lineTo(x - 20, ground(x - 20)); // the light stops at the ground
+  for (let i = 0; i <= 20; i++) ctx.lineTo(x + i * 9, ground(x + i * 9));
+  ctx.lineTo(x + 180, y - 120); ctx.closePath(); ctx.clip();
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(ground(70) - ground(0), 70)); ctx.translate(-x, -y); // and follows the slope
+  for (let i = 0; reach && i < 4; i++) { // narrower and narrower cones on top of each other, so the edges stay soft
+    const far = (128 - i * 10) * reach, near = (34 + i * 11) * reach;
+    const beam = ctx.createLinearGradient(x, y, x + far, y + 55);
+    beam.addColorStop(0, lamplight(0.15 * on)); beam.addColorStop(1, lamplight(0));
+    ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(x, y - 1.5);
+    ctx.lineTo(x + far, y + 30 + i * 4); ctx.lineTo(x + far * 0.92, 2); ctx.lineTo(x + near, 2); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+  const halo = ctx.createRadialGradient(x, y, 0, x, y, 11);
+  halo.addColorStop(0, lamplight(0.7 * on)); halo.addColorStop(1, lamplight(0));
+  ctx.fillStyle = halo; ctx.fillRect(x - 11, y - 11, 22, 22);
+  ctx.restore();
+  ctx.lineWidth = 1.8;
+  circle(ctx, x - 0.5, y, 3, '#ffe6ab', INK);
+}
+// an angled lamp at the far end of the desk, in the desk's figure space. on: how bright the shade is
+function deskLamp(ctx, on) {
+  ctx.strokeStyle = INK; ctx.lineWidth = 3.2; stroke(ctx, [[53, -40], [62, -40]], 211, 0.3);
+  ctx.lineWidth = 2.4; stroke(ctx, [[58, -40], [64, -60], [52, -76]], 212, 0.5);
+  const shade = [[49, -81], [55, -73], [47, -65], [39, -76]];
+  shape(ctx, shade, PAPER, null, 213, 0.3);
+  ctx.save(); ctx.globalAlpha = on; shape(ctx, shade, '#ffd98a', null, 213, 0.3); ctx.restore();
+  shape(ctx, shade, null, INK, 213, 0.3);
+}
+// its light over the desk and whoever sits at it, drawn after them; nothing falls below the line they stand on
+function deskGlow(ctx, g, on) {
+  inFigureSpace(ctx, g.xdesk, g.y2, g.s, -1, () => {
+    ctx.beginPath(); ctx.rect(-60, -160, 200, 160); ctx.clip();
+    const halo = ctx.createRadialGradient(38, -54, 0, 38, -54, 62);
+    halo.addColorStop(0, lamplight(0.24 * on)); halo.addColorStop(1, lamplight(0));
+    ctx.fillStyle = halo; ctx.fillRect(-24, -116, 124, 124);
+    const cone = ctx.createLinearGradient(43, -72, 30, -38);
+    cone.addColorStop(0, lamplight(0.42 * on)); cone.addColorStop(1, lamplight(0.1 * on));
+    ctx.fillStyle = cone; ctx.beginPath(); ctx.moveTo(39, -76); ctx.lineTo(47, -65); ctx.lineTo(60, -38); ctx.lineTo(10, -38); ctx.closePath(); ctx.fill();
+  });
+}
+
+// a floodlight behind the middle of the pitch, in figure space. on: how bright its lamps are; high: how tall its pole is
+function floodlight(ctx, on, high) {
+  ctx.strokeStyle = INK; ctx.lineWidth = 3; stroke(ctx, [[0, 0], [0, -high]], 250, 0.5);
+  ctx.lineWidth = 2.2; shape(ctx, [[-19, -high - 19], [19, -high - 19], [19, -high], [-19, -high]], PAPER, INK, 251, 0.3);
+  ctx.save(); ctx.globalAlpha = on; ctx.fillStyle = '#ffe6ab';
+  for (let i = 0; i < 8; i++) { ctx.beginPath(); ctx.arc(-13.5 + (i % 4) * 9, -high - (i < 4 ? 14 : 5), 2.8, 0, TAU); ctx.fill(); }
+  ctx.restore();
+}
+// its light over the pitch and the bowler, drawn after them; half: half the length of the pitch
+function floodGlow(ctx, g, on, high) {
+  const half = (g.xstump - g.xbowl) / 2 / g.s;
+  inFigureSpace(ctx, (g.xbowl + g.xstump) / 2, g.y3, g.s, 1, () => {
+    for (let i = 0; i < 4; i++) { // narrower and narrower on top of each other, so the edges stay soft
+      const cone = ctx.createLinearGradient(0, -high, 0, 0), w = half * (1.08 - i * 0.16);
+      cone.addColorStop(0, lamplight(0.12 * on)); cone.addColorStop(1, lamplight(0.02 * on));
+      ctx.fillStyle = cone; ctx.beginPath(); ctx.moveTo(-17, -high); ctx.lineTo(17, -high); ctx.lineTo(w, 0); ctx.lineTo(-w, 0); ctx.closePath(); ctx.fill();
+    }
+    const halo = ctx.createRadialGradient(0, -high - 9, 0, 0, -high - 9, 36);
+    halo.addColorStop(0, lamplight(0.3 * on)); halo.addColorStop(1, lamplight(0));
+    ctx.fillStyle = halo; ctx.fillRect(-36, -high - 45, 72, 72);
+  });
+}
+
 /* ---------------- the page's ledges, mountain and water ---------------- */
 const stage = $('#stage');
 
@@ -448,6 +527,7 @@ function terrain(g, x) {
 
 // How far each drawing has come out of its line: 0 hidden, 1 out, a little over 1 as it springs.
 const spring = t => t <= 0 ? 0 : t > 0.9 ? 1 : 1 - Math.exp(-6.5 * t) * Math.cos(11 * t);
+let desklight = 0, pitchlight = 0; // how bright the desk lamp and the floodlight are
 const ALL_IN = { finish: 0, desk: 0, bar: 0, cricket: 0, sea: 0, hill: 0 };
 const popAt = t => ({ finish: spring(t - 0.35), desk: spring(t - 0.5), bar: spring(t - 0.65), cricket: spring(t - 0.8), sea: ease((t - 0.7) / 0.9), hill: spring(t - 1.2) });
 
@@ -464,7 +544,7 @@ function scene(ctx, g, pop, frame) {
     ctx.lineWidth = 2.4;
     stroke(ctx, [[lerp(mid, 0, out), g.yg + 2], [lerp(mid, g.sea1, out), g.yg + 2]], 311, 1.3, 60);
     ctx.save(); ctx.translate(0, g.yg); ctx.scale(1, pop.hill); ctx.translate(0, -g.yg);
-    ctx.beginPath(); wpath(ctx, g.ridge, 310, 1.6, false, 26); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); wpath(ctx, g.ridge, 310, 1.6, false, 26); ctx.fillStyle = PAPER; ctx.fill(); ctx.stroke();
     ctx.lineWidth = 1.5;
     const snowY = g.ys + g.rise * 0.2;
     stroke(ctx, [[lerp(g.xl, g.xs1, 0.8), snowY - 2], [g.xs1 + 2, snowY + 8], [g.xs1 + 12, snowY - 3], [lerp(g.xs1, g.xs2, 0.6), snowY + 7], [g.xs2 - 4, snowY - 5], [g.xs2 + 12, snowY + 3]], 312, 1);
@@ -476,13 +556,14 @@ function scene(ctx, g, pop, frame) {
     // flag on the summit
     ctx.lineWidth = 2.2; stroke(ctx, [[g.xs1 + 4, g.ys], [g.xs1 + 4, g.ys - 46 * s]], 330, 0.7);
     ctx.lineWidth = 1.8;
-    shape(ctx, [[g.xs1 + 4, g.ys - 46 * s], [g.xs1 - 20 * s, g.ys - 40 * s + noise(331) * 2], [g.xs1 + 4, g.ys - 33 * s]], '#fff', INK, 332, 0.7);
+    shape(ctx, [[g.xs1 + 4, g.ys - 46 * s], [g.xs1 - 20 * s, g.ys - 40 * s + noise(331) * 2], [g.xs1 + 4, g.ys - 33 * s]], PAPER, INK, 332, 0.7);
     grow(g.xsit, g.ys + 1, 1, 1, () => { rockProp(ctx); if (frame && frame.seated) restingPack(ctx); });
     ctx.restore();
   }
   if (g.finish) grow(g.finish, g.y1, pop.finish, 1, () => finishLine(ctx, !frame || frame.taped));
-  grow(g.xdesk, g.y2, pop.desk, -1, () => deskProps(ctx));
+  grow(g.xdesk, g.y2, pop.desk, -1, () => { deskProps(ctx); if (dark) deskLamp(ctx, frame ? desklight : 0); });
   if (!(frame && frame.usingBar)) grow(g.xbar, g.y3, pop.bar, 1, () => drawBar(ctx, -13, STYLE, 4.1));
+  if (dark) grow((g.xbowl + g.xstump) / 2, g.y3, pop.cricket, 1, () => floodlight(ctx, frame ? pitchlight : 0, g.pole));
   const bowl = frame && frame.bowl; // stumps at the far end, the ball waiting at the bowler's mark
   grow(g.xstump, g.y3, pop.cricket, 1, () => drawStumps(ctx, STYLE, bowl ? bowl.hit : -1));
   if (bowl) { if (bowl.ball) drawBall(ctx, g.xbowl + bowl.ball[0] * s, g.y3 + bowl.ball[1] * s, s, STYLE); }
@@ -497,7 +578,7 @@ function water(ctx, g, t, k) {
   for (let x = x0; x <= x1; x += 9) wave.push([x, y4 + Math.sin(x * 0.17 - t * 2.2) * 2.6 * s * k]);
   ctx.beginPath(); wpath(ctx, wave, 340, 0.6, false, 20);
   ctx.lineTo(wave[wave.length - 1][0], y4 + 27 * s); ctx.lineTo(x0, y4 + 27 * s); ctx.closePath();
-  ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fill();
+  ctx.fillStyle = WATER; ctx.fill();
   stroke(ctx, wave, 340, 0.6, 20);
   ctx.save(); ctx.globalAlpha = ease(k * 2 - 1); ctx.lineWidth = 1.5;
   for (let i = 0; g.sea0 + 30 + i * 74 < g.sea1 - 30; i++) {
@@ -778,14 +859,23 @@ function render(dt) {
   makeRoom();
   const g = geometry(), ctx = clearStage(g), f = update(dt, g), pop = popAt(still() ? 9 : age), t = still() ? 0 : clock;
   f.usingBar = f.pose.barY != null;
+  // the lights come on as the figure wakes; the desk lamp and the floodlight brighten when they are needed
+  const lit = still() ? 1 : ease((age - 0.3) / 0.6), towards = (now, on) => lerp(now, on ? 1 : 0.3, still() ? 1 : Math.min(1, dt * 5));
+  desklight = towards(desklight, f.name === 'desk'); pitchlight = towards(pitchlight, !!f.bowl);
   f.taped = !D.tape && (D.k !== 0 || D.lap > 0); // no tape while the runner jogs back to the start
   scene(ctx, g, pop, f);
   if (!f.wet) water(ctx, g, t, pop.sea);
   const gear = still() ? D.stop === 0 : D.k === 0 && !(D.mode === 'ledge' && D.x == null); // dressed for it on the top line
   if (D.tape) streamers(ctx, f.x, f.y - 60 * f.s, f.s, D.mode === 'lane' ? 0 : -f.face, D.mode === 'lane' ? -1 : 0);
-  drawFigure(ctx, gear ? { ...f.pose, gear } : f.pose, f);
+  // no beam in the side margins, where it would fall across the text; a short one beside the button, where it faces the name
+  // on the mountain it lights the slope ahead, and dims to a glow for the coffee
+  const trek = still() ? D.stop === 5 : D.k === 4;
+  const lamp = dark && lit && (gear || trek) && { on: lit, reach: D.mode === 'lane' ? 0 : f.seated ? (still() ? 0 : 1 - ease(D.act / 0.6)) : f.name === 'idle' || f.name === 'intro' ? 0.45 : 1,
+    ground: trek ? lx => (terrain(g, f.x + f.face * lx * f.s) - f.y) / f.s : flat };
+  drawFigure(ctx, { ...f.pose, gear, lamp }, f);
   if (f.wet) water(ctx, g, t, pop.sea);
   if (f.swimming) splashes(ctx, f.x, g.y4, g.s, f.face, f.phase, INK);
+  if (dark) { deskGlow(ctx, g, desklight * lit * clamp(pop.desk, 0, 1)); floodGlow(ctx, g, pitchlight * lit * clamp(pop.cricket, 0, 1), g.pole); }
   if (D.puff) poof(ctx, D.puff);
   placeHits(g);
 }
@@ -862,6 +952,7 @@ function geometry() {
   // cricket: stumps at the end of the line, the bowler's mark as far back as there is room for, up to a full run-up
   g.finish = g.b1 - 72 * s > g.home + 100 ? g.b1 - 72 * s : null; // where the race on the top line ends, if there is room for one
   g.xstump = g.b1 - 14 * s;
+  g.pole = wide() ? 108 : 86; // the floodlight stays clear of the text above it
   g.xbowl = Math.max(g.xbar + 60 * s, g.xstump - 510 * s);
   g.runup = clamp((g.xstump - g.xbowl) / s - 330, 24, 130);
   return g;
@@ -966,6 +1057,12 @@ document.addEventListener('visibilitychange', () => {
   else if (awake && !raf) { last = null; raf = requestAnimationFrame(tick); }
 });
 stillQuery.addEventListener('change', () => show());
+// light to dark or back: the same drawings in the new colours, without starting anything again
+document.addEventListener('themechange', () => {
+  recolour();
+  drawSwitch(stand());
+  if (!awake && !folding) paintStill();
+});
 
 awake = recall();
 show();
